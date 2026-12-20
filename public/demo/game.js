@@ -24,9 +24,9 @@
 
   // ---------- блоки для мира без сохранения ----------
   // Номера плиток: 1 дёрн, 2 земля, 3 камень, 4 бревно, 5 листва, 6 доски, 7 булыжник, 8 уголь, 9 железо, 10 кирпич, 11 коренная порода.
-  const GEN = { grass: 1, dirt: 2, stone: 3, log: 4, leaf: 5, planks: 6, cobble: 7, coal: 8, iron: 9, bricks: 10, bedrock: 11 };
+  const GEN = { grass: 1, dirt: 2, stone: 3, log: 4, leaf: 5, planks: 6, cobble: 7, coal: 8, iron: 9, bricks: 10, bedrock: 11, lantern: 12, glass: 13 };
   function paintTiles(biome, seed) {
-    const out = new Uint8Array(11 * 1024);
+    const out = new Uint8Array(13 * 1024);
     const put = (n, x, y, c, a = 255) => { const i = (n - 1) * 1024 + (y * W + x) * 4; out[i] = c[0]; out[i + 1] = c[1]; out[i + 2] = c[2]; out[i + 3] = a; };
     const vary = (c, x, y, s, depth = .2) => { const k = 1 + (Math.floor(hash2(x, y, s) * 4) / 3 - .5) * depth; return c.map(v => clamp(Math.round(v * k), 0, 255)); };
     const top = toRgb(biome.top), soil = toRgb(biome.soil), rock = toRgb(biome.rock), wood = toRgb(biome.wood), leaf = toRgb(biome.leaf);
@@ -48,13 +48,18 @@
       put(GEN.iron, x, y, spot(seed + 9, [214, 170, 140]));
       const row = y >> 2, brick = y % 4 === 3 || (x + (row % 2) * 4) % 8 === 7;
       put(GEN.bricks, x, y, vary(brick ? [196, 186, 176] : [150, 72, 58], x, y, seed + 10, .12));
+      // Brass lamp with a warm centre and a framed glass pane.
+      const border = Math.min(x,y,15-x,15-y);
+      put(GEN.lantern,x,y,border<2 ? [107,63,38] : border<4 ? [226,139,49] : [255,238,141]);
+      if(border<1 || x===7 || y===7) put(GEN.glass,x,y,[111,73,45]);
+      else put(GEN.glass,x,y, (x+y)%8===0 ? [240,251,255] : [108,197,245], (x+y)%8===0 ? 190 : 95);
       put(GEN.bedrock, x, y, vary(hash2(x, y, seed + 11) > .5 ? [52, 52, 56] : [96, 96, 100], x, y, seed + 11, .2));
     }
     return out;
   }
   // Мир по биому сборки: холмы, пещеры, руда и деревья.
   function grow(id, biomeKey) {
-    const biome = window.osyScene.BIOMES[biomeKey] || window.osyScene.BIOMES.plains, seed = hashText(id + biomeKey);
+    const biome = {top:'#81ba4d',soil:'#956949',rock:'#838793',leaf:'#4c8b3e',wood:'#7c5b37'}, seed = hashText(id + biomeKey);
     const cols = 240, rows = 96, size = cols * rows;
     const map = blank(cols, rows, paintTiles(biome, seed));
     const heights = [];
@@ -115,7 +120,7 @@
   }
 
   // ---------- сама игра ----------
-  const GEN_NAMES = ['grass_block', 'dirt', 'stone', 'oak_log', 'oak_leaves', 'oak_planks', 'cobblestone', 'coal_ore', 'iron_ore', 'bricks', 'bedrock'].map(n => ['minecraft:' + n, {}]);
+  const GEN_NAMES = ['grass_block', 'dirt', 'stone', 'oak_log', 'oak_leaves', 'oak_planks', 'cobblestone', 'coal_ore', 'iron_ore', 'bricks', 'bedrock', 'lantern', 'glass'].map(n => ['minecraft:' + n, {}]);
   const SOFT = /(^|_)(air|water|lava|grass|short_grass|tall_grass|fern|flower|sapling|tulip|dandelion|poppy|orchid|allium|bluet|daisy|cornflower|rose|peony|lilac|bush|wheat|carrots|potatoes|beetroots|vines?|torch|rail|carpet|sign|banner|button|lever|pressure_plate|wire|kelp|seagrass|coral|fire|ladder|cobweb|litter|petals|roots|sprouts|dripleaf|cane|door|snow|lichen|lantern|chain|candle|mushroom)$/;
   const GLOW = { lava: 15, glowstone: 15, sea_lantern: 15, shroomlight: 15, jack_o_lantern: 15, lantern: 15, beacon: 15, froglight: 15, redstone_lamp: 15, torch: 14, end_rod: 14, campfire: 15, magma_block: 3, soul_torch: 10, soul_lantern: 10 };
   const HARM = /^(lava|fire|soul_fire|magma_block|cactus|sweet_berry_bush|campfire)$/;
@@ -169,9 +174,10 @@
     host.append(root);
     const $ = s => root.querySelector(s);
     const canvas = $('canvas'), ctx = canvas.getContext('2d'), bar = $('.game-bar');
+    const pauseDialog = document.querySelector('#pause');
     const me = { x: map.spawn.x, y: map.spawn.y, vx: 0, vy: 0, w: .6, h: 1.8, speed: WALK, ground: false, dir: 1, step: 0, swing: 0, peak: map.spawn.y, hp: 20, hurtAt: -1e9, healAt: 0, fly: false, dead: false, stun: 0 };
     const inv = Array.from({ length: BAG }, () => null);
-    let pick = 0, mode = 'survival', cursorItem = null;
+    let hour = 11, pick = 0, mode = 'creative', cursorItem = null;
     const stash = [], edits = new Map(), dirty = new Set(), firstTile = map.tile.slice(), firstKind = map.kind.slice();
 
     // Что за блок у каждой плитки: по клеткам мира, а для остальных — по имени.
@@ -209,7 +215,8 @@
       }
       if (saved) {
         pick = clamp(saved.pick | 0, 0, 8);
-        if (saved.mode === 'creative') mode = 'creative';
+        mode = saved.mode === 'creative' ? 'creative' : 'survival';
+        if (Number.isFinite(saved.hour)) hour = saved.hour;
         if (saved.hp > 0) me.hp = clamp(saved.hp | 0, 1, 20);
         (saved.bag || []).slice(0, BAG).forEach((s, i) => {
           if (!s || !(s.n > 0)) return;
@@ -223,7 +230,8 @@
     } catch {}
     function save() {
       if (!persist) return;
-      try { localStorage.setItem(key, JSON.stringify({ base: map.base, edits: [...edits.values()], glow: [...map.emit].filter(([i]) => map.placed[i]), bag: inv.map(s => s && (s.food ? { food: s.food, n: s.n } : { block: names[s.tile - 1] ? names[s.tile - 1][0] + JSON.stringify(names[s.tile - 1][1]) : '', n: s.n, glow: s.glow })), stash, pos: [Math.round(me.x * 100) / 100, Math.round(me.y * 100) / 100], pick, mode, hp: me.hp, dirty: [...dirty] })); } catch {}
+      try { localStorage.setItem(key, JSON.stringify({ base: map.base, edits: [...edits.values()], glow: [...map.emit].filter(([i]) => map.placed[i]), bag: inv.map(s => s && (s.food ? { food: s.food, n: s.n } : { block: names[s.tile - 1] ? names[s.tile - 1][0] + JSON.stringify(names[s.tile - 1][1]) : '', n: s.n, glow: s.glow })), stash, pos: [Math.round(me.x * 100) / 100, Math.round(me.y * 100) / 100], pick, mode, hour, hp: me.hp, dirty: [...dirty] })); }
+      catch { note(t('Память браузера недоступна. Мир не сохранится.')); }
     }
 
     // ---------- картинки ----------
@@ -289,7 +297,7 @@
         let v = 15;
         for (let r = 0; r < map.rows && v > 0; r++) {
           const i = r * map.cols + c, k = map.kind[i];
-          if (k === 1 || (k === 2 && map.placed[i])) break;
+          if ((k === 1 || (k === 2 && map.placed[i])) && map.tile[i] !== GEN.glass) break;
           if (k === 3) v -= 2;
           if (v <= 0) break;
           skyL[i] = v; seeds.push(i);
@@ -301,19 +309,19 @@
       spread(fireL, fires);
       lightKey = '';
     }
-    const hourNow = () => map.hour ?? (new Date().getHours() + new Date().getMinutes() / 60);
+    const hourNow = () => map.hour ?? hour;
     const dayLight = () => { const h = hourNow(); return h < 5 || h >= 21 ? .55 : h < 7 || h >= 19 ? .8 : 1; };
     const brightAt = (c, r) => { if (c < 0 || r < 0 || c >= map.cols || r >= map.rows) return 0; const i = r * map.cols + c; return Math.max(skyL[i] / 15 * dayLight(), fireL[i] / 15); };
     function shadeFor() {
-      const pc = Math.floor(me.x), pr = Math.floor(me.y - 1), keyL = `${pc},${pr}`;
+      const pc = Math.floor(me.x), pr = Math.floor(me.y - 1), keyL = `${pc},${pr},${dayLight()}`;
       if (keyL === lightKey) return;
       lightKey = keyL;
       const day = dayLight(), d = shadeData.data;
       for (let r = 0; r < map.rows; r++) for (let c = 0; c < map.cols; c++) {
         const i = r * map.cols + c;
         // Вокруг игрока всегда немного видно — как в Террарии.
-        const near = Math.max(0, 1 - Math.hypot(c + .5 - me.x, r + .5 - (me.y - 1)) / 7) * .62;
-        const b = Math.max(skyL[i] / 15 * day, fireL[i] / 15, near, .025);
+        const near = Math.max(0, 1 - Math.hypot(c + .5 - me.x, r + .5 - (me.y - 1)) / 9) * .78;
+        const b = Math.max(skyL[i] / 15 * day, fireL[i] / 15, near, map.placed[i] && !map.back[i] ? day * .8 : .12);
         d[i * 4] = 6; d[i * 4 + 1] = 7; d[i * 4 + 2] = 14; d[i * 4 + 3] = Math.round((1 - Math.pow(b, .75)) * 250);
       }
       sx.putImageData(shadeData, 0, 0);
@@ -577,7 +585,11 @@
       part(16, 20, 4, 12, 0, -24, 0);
       part(0, 20, 4, 12, 0, -12, walk);
       ctx.save(); ctx.translate(0, -24); ctx.rotate(look);
-      ctx.drawImage(img, 0, 8, 8, 8, -4, -8, 8, 8); if (img !== zombie) ctx.drawImage(img, 32, 8, 8, 8, -4.5, -8.5, 9, 9);
+      ctx.drawImage(img, 0, 8, 8, 8, -4, -8, 8, 8);
+      if (img !== zombie) {
+        ctx.drawImage(img, 8, 8, 3, 8, 1, -8, 3, 8);
+        ctx.drawImage(img, 0, 8, 2, 6, -4, -8, 2, 6);
+      } if (img !== zombie) ctx.drawImage(img, 32, 8, 8, 8, -4.5, -8.5, 9, 9);
       ctx.restore();
       part(40, 20, 4, 12, 0, -22, arm);
       ctx.restore();
@@ -653,8 +665,8 @@
     function drawMe() {
       if (me.dead) return;
       if (!skinImg) { ctx.fillStyle = '#3b6fb6'; ctx.fillRect(Math.round(me.x * W) - 4, Math.round(me.y * W) - 32, 8, 32); return; }
-      const walk = Math.abs(me.vx) > .3 && me.ground ? Math.sin(me.step) * .7 : me.ground ? 0 : .35;
-      const chop = digging || (mouse.left && mode === 'creative' && cellUnder()?.reach) ? Math.abs(Math.sin(performance.now() / 70)) : me.swing, arm = chop ? -.7 - chop * .9 : walk;
+      const walk = Math.abs(me.vx) > .3 && me.ground ? Math.sin(me.step) * .7 : me.ground ? .12 : .35;
+      const chop = digging || (mouse.left && mode === 'creative' && cellUnder()?.reach) ? Math.abs(Math.sin(performance.now() / 70)) : me.swing, arm = chop ? -.7 - chop * .9 : Math.abs(me.vx) > .3 ? walk : -.62;
       const p = worldPoint(), look = mouse.in ? clamp(Math.atan2(p.y - (me.y - 1.75), Math.abs(p.x - me.x) + .1) * .5, -.5, .5) : 0;
       figure(skinImg, me, walk, arm, chop ? .2 : -walk, look, hurtFilter(me.hurtAt));
       // Что в руке — маленький блок у кисти.
@@ -684,26 +696,106 @@
       ctx.fillStyle = 'rgba(0,0,0,.55)';
       for (let k = 0; k < n * 5; k++) ctx.fillRect(c * W + Math.floor(hash2(k, i, 3) * 15), r * W + Math.floor(hash2(i, k, 4) * 15), 1 + (k % 3 === 0), 1);
     }
-    let clouds = null;
+    // Cache distant terrain so movement only scrolls two small bitmaps.
+    let skyline = null;
+    function ridges(layer, palette) {
+      const strip = document.createElement('canvas');
+      strip.width = 2048; strip.height = 192;
+      const g = strip.getContext('2d');
+      for (let x = 0; x < strip.width; x += 4) {
+        const height = layer ? 42 : 75;
+        const y = 110 - Math.round((noise(x / 82, layer + 15) * height + noise(x / 22, layer) * 11) / 4) * 4;
+        g.fillStyle = palette[0];
+        g.fillRect(x,y,4,192-y);
+        if (!layer && y < 54) {
+          g.fillStyle = palette[1]; g.fillRect(x,y,4,Math.min(14,56-y));
+        }
+        if (layer && x % 12 === 0) {
+          const tip = y - 10 - Math.floor(hash2(x,7,1)*18);
+          g.fillStyle = palette[1];
+          g.fillRect(x,tip,3,y-tip+4);
+          for (let i=1;i<=4;i++) g.fillRect(x-2*i,tip+i*4,4*i+3,6);
+        }
+      }
+      return strip;
+    }
     function sky() {
       const h = hourNow(), night = h < 5 || h >= 21, dusk = !night && (h < 7 || h >= 19);
-      const nether = map.base.includes('the_nether') || slice?.dim === 'the_nether', g = ctx.createLinearGradient(0, 0, 0, view.h);
-      const bands = nether ? ['#1f0808', '#541511'] : night ? ['#0f1730', '#2b4270'] : dusk ? ['#5a5090', '#eda066'] : ['#5c9bdc', '#c3e1f2'];
-      g.addColorStop(0, bands[0]); g.addColorStop(1, bands[1]);
-      ctx.fillStyle = g; ctx.fillRect(0, 0, view.w, view.h);
-      if (nether) return;
-      clouds ||= Array.from({ length: 9 }, (_, k) => ({ x: hash2(k, 1, 9) * 1600, y: 10 + hash2(k, 2, 9) * 120, w: 30 + hash2(k, 3, 9) * 50 }));
-      ctx.fillStyle = night ? 'rgba(81,100,143,.35)' : 'rgba(255,255,255,.75)';
-      const drift = performance.now() / 400;
-      for (const cl of clouds) { const x = ((cl.x - view.x * .3 + drift) % 1700 + 1700) % 1700 - 100; ctx.fillRect(Math.round(x), Math.round(cl.y - view.y * .15), Math.round(cl.w), 6); ctx.fillRect(Math.round(x + 8), Math.round(cl.y - view.y * .15 - 5), Math.round(cl.w - 16), 5); }
+      const phase = night ? 2 : dusk ? 1 : 0;
+      const w = view.w, height = view.h;
+      if (skyline?.phase !== phase || skyline?.height !== height) {
+        const colors = [
+          ['#4488dc','#b7edff','#78aec8','#daf6ff','#4f8989','#497e77'],
+          ['#635aa7','#ffbd76','#997791','#f9b898','#645979','#514b6c'],
+          ['#182956','#526d9a','#3a5584','#96afd4','#273e63','#24375a']
+        ][phase];
+        const gradient = ctx.createLinearGradient(0,0,0,height*.61);
+        gradient.addColorStop(0, colors[0]); gradient.addColorStop(1, colors[1]);
+        skyline = {phase,height,gradient,layers:[ridges(0,colors.slice(2)),ridges(1,colors.slice(4))]};
+      }
+      ctx.fillStyle = skyline.gradient; ctx.fillRect(0,0,w,height);
+      const sunX = Math.floor(w*.72), sunY = Math.round(height*.19), side = Math.max(12,Math.min(25,Math.round(height*.085)));
+      if (night) {
+        ctx.fillStyle = '#e2efff';
+        for(let i=0;i<60;i++) ctx.fillRect(Math.floor(w*hash2(i,1,1)),Math.floor(height*.45*hash2(i,2,2)),1,1);
+      }
+      ctx.fillStyle = '#fffffc22';
+      for(const size of [5,11]) ctx.fillRect(sunX-size,sunY-size,side+size*2,side+size*2);
+      ctx.fillStyle = night ? '#eaf2ff' : '#fff3aa'; ctx.fillRect(sunX,sunY,side,side);
+      ctx.fillStyle = night ? '#90adc855' : '#ffffffaa';
+      for(let i=0;i<10;i++){
+        const x = Math.floor((i*129 + hour*24 - view.x*.16 + 1290)%1290)-70;
+        const y = Math.floor(height*(.08+hash2(i,2,9)*.23));
+        ctx.fillRect(x,y,52,4);ctx.fillRect(x+8,y-5,23,5);ctx.fillRect(x+27,y-2,14,2);
+      }
+      skyline.layers.forEach((strip,i)=>{
+        const offset = Math.floor(view.x*(i ? .32 : .15));
+        const y = Math.round(height*.59 - 110 + (map.spawn.y*W - view.y - height*.55)*.17);
+        ctx.drawImage(strip,-offset,y);
+        ctx.fillStyle = i ? '#335d62' : '#7197ac';
+        ctx.fillRect(0,y+192,w,Math.max(0,height-y-192));
+      });
+    }
+    // Only draw plants for visible, undisturbed grass blocks.
+    const meadow = [];
+    for (let c=0; c<map.cols; c++) {
+      let i=c;
+      while(i<firstTile.length && firstTile[i]!==GEN.grass) i+=map.cols;
+      if(i<firstTile.length) meadow[c]=i;
+    }
+    function wildflowers(ox,oy) {
+      for(let c=Math.max(0,Math.floor(ox/W));c<Math.min(map.cols,(ox+view.w)/W);c++){
+        const i=meadow[c];
+        if(!i || map.tile[i]!==GEN.grass || map.tile[i-map.cols])continue;
+        const x=c*W, y=(i-c)/map.cols*W;
+        if(y<oy || y>oy+view.h+14) continue;
+        for(let n=0;n<6;n++){
+          const tall=Math.floor(hash2(c,n,5)*6);
+          ctx.fillStyle=n%2?'#578335':'#80b340';
+          ctx.fillRect(x+n*2+1,y-tall,1,tall);
+        }
+        const seed=hash2(c,1,1);
+        if(seed<.58)continue;
+        ctx.fillStyle='#426c37';ctx.fillRect(x+10,y-9,1,9);ctx.fillRect(x+7,y-5,3,2);
+        ctx.fillStyle=seed>.88?'#fff5ee':seed>.75?'#ffd554':'#ef6050';
+        ctx.fillRect(x+8,y-10,5,3);ctx.fillRect(x+9,y-11,3,5);
+        ctx.fillStyle='#ffdc60';ctx.fillRect(x+10,y-9,1,1);
+      }
     }
     function frame(now) {
       raf = 0;
       if (!root.isConnected) return;
-      if (!host.offsetParent || document.hidden) { last = 0; raf = requestAnimationFrame(frame); return; }
+      if (!host.offsetParent || document.hidden || bagOpen() || pauseDialog.open) {
+        last = 0;
+        return;
+      }
+      // High refresh displays should not run multiple physics passes per 60 Hz frame.
+      if (last && now-last < 15) { raf = requestAnimationFrame(frame); return; }
       const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
       const rect = host.getBoundingClientRect();
-      view.px = rect.width > 1700 ? 4 : 3;
+      const handheld = touch.matches;
+      view.px = handheld ? (rect.height < 500 || rect.width < 460 ? 2 : 2.5) : rect.width > 1700 ? 4 : 3;
+      hour = (hour + dt / 22) % 24;
       const cw = Math.ceil(rect.width / view.px), ch = Math.ceil(rect.height / view.px);
       if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
       view.w = cw; view.h = ch;
@@ -716,7 +808,10 @@
       if (me.swing > 0) me.swing = Math.max(0, me.swing - dt * 3.5);
       // Камера держит человечка чуть ниже середины и не выходит за края мира.
       const mw = map.cols * W, mh = map.rows * W;
-      const tx = me.x * W - cw / 2, ty = (me.y - 1) * W - ch * .55;
+      const tx = me.x * W - cw / 2, ty = (me.y - 1) * W - ch * (handheld ? .46 : .55);
+      if (!lastWidth || lastWidth !== cw || lastHeight !== ch) {
+        view.x=clamp(tx,0,mw-cw); view.y=clamp(ty,0,mh-ch); lastWidth=cw; lastHeight=ch;
+      }
       view.x += ((mw <= cw ? (mw - cw) / 2 : clamp(tx, 0, mw - cw)) - view.x) * Math.min(1, dt * 10);
       view.y += ((mh <= ch ? (mh - ch) / 2 : clamp(ty, 0, mh - ch)) - view.y) * Math.min(1, dt * 10);
       ctx.imageSmoothingEnabled = false;
@@ -724,6 +819,7 @@
       const ox = Math.round(view.x), oy = Math.round(view.y);
       ctx.save(); ctx.translate(-ox, -oy);
       ctx.drawImage(back, 0, 0); ctx.drawImage(front, 0, 0);
+      wildflowers(ox,oy);
       for (const m of mobs) drawMob(m);
       drawOthers(dt, now);
       drawMe();
@@ -746,10 +842,24 @@
       if (now - me.hurtAt < 300) { ctx.fillStyle = `rgba(200,30,30,${.25 * (1 - (now - me.hurtAt) / 300)})`; ctx.fillRect(0, 0, cw, ch); }
       raf = requestAnimationFrame(frame);
     }
-    let raf = 0, last = 0;
+    let raf = 0, last = 0, lastWidth = 0, lastHeight = 0;
+    function resumeFrames(){
+      if (!raf && root.isConnected && !document.hidden && !bagOpen() && !pauseDialog.open) {
+        last = 0;
+        raf = requestAnimationFrame(frame);
+      }
+    }
+    pauseDialog.addEventListener('close',resumeFrames);
+    document.addEventListener('visibilitychange',resumeFrames);
 
     // ---------- панель, инвентарь, режим ----------
-    const label = item => item?.food ? t('Свиная отбивная') : (nameOf(item?.tile) || '').replaceAll('_', ' ');
+    const itemNames = {
+      grass_block:['Дёрн','Дерен','Grass'], dirt:['Земля','Земля','Dirt'], stone:['Камень','Камінь','Stone'],
+      oak_log:['Дуб','Дуб','Oak'], oak_leaves:['Листва','Листя','Leaves'], oak_planks:['Доски','Дошки','Planks'],
+      cobblestone:['Булыжник','Бруківка','Cobblestone'], coal_ore:['Уголь','Вугілля','Coal'], iron_ore:['Железо','Залізо','Iron'],
+      lantern:['Фонарь','Ліхтар','Lantern'], glass:['Стекло','Скло','Glass'], bricks:['Кирпич','Цегла','Brick'], bedrock:['Бедрок','Бедрок','Bedrock']
+    };
+    const label = item => item?.food ? t('Свиная отбивная') : (itemNames[nameOf(item?.tile)]?.[idx] || '');
     function slotHtml(item, k, on) {
       const b = document.createElement('button');
       b.className = 'game-slot' + (on ? ' on' : ''); b.dataset.k = k;
@@ -761,7 +871,11 @@
       return b;
     }
     function drawBar() {
-      bar.replaceChildren(...inv.slice(0, 9).map((s, k) => { const b = slotHtml(s, k, k === pick); b.onclick = () => { pick = k; drawBar(); root.focus(); }; return b; }));
+      bar.replaceChildren(...inv.slice(0, 9).map((s, k) => { const b = slotHtml(s, k, k === pick); b.onclick = () => {
+        pick = k;
+        if (s && touch.matches) note(label(s),800);
+        drawBar(); root.focus();
+      }; return b; }));
     }
     const bag = $('.game-inv'), bagOpen = () => !bag.hidden, cursorBox = $('.game-cursor');
     function drawCursor() {
@@ -783,7 +897,12 @@
       sound('click'); drawBag(); drawBar(); save();
     }
     function drawBag() {
-      const make = (from, to) => inv.slice(from, to).map((s, j) => { const k = from + j, b = slotHtml(s, k, k === pick); b.onclick = e => clickSlot(k, e); b.oncontextmenu = e => { e.preventDefault(); clickSlot(k, { button: 2, shiftKey: false }); }; return b; });
+      const make = (from, to) => inv.slice(from, to).map((s, j) => { const k = from + j, b = slotHtml(s, k, k === pick); b.onclick = e => {
+        if (!touch.matches) return clickSlot(k,e);
+        if(k<9) pick=k;
+        else if(inv[k]) [inv[pick],inv[k]]=[inv[k],inv[pick]];
+        drawBar();drawBag();save();
+      }; b.oncontextmenu = e => { e.preventDefault(); clickSlot(k, { button: 2, shiftKey: false }); }; return b; });
       $('.game-main').replaceChildren(...make(9, BAG)); $('.game-hot').replaceChildren(...make(0, 9));
       const all = $('.game-all-wrap'); all.hidden = mode !== 'creative';
       if (mode === 'creative' && !$('.game-all').childElementCount) {
@@ -793,13 +912,16 @@
         const order = item => ({ 1: 0, 2: 1, 3: 2, 0: 3 })[item.kind] * 2 + (/water|lava|seagrass|kelp/.test(nameOf(item.tile)) ? 1 : 0);
         list.sort((a, b) => order(a) - order(b));
         list.push({ tile: 0, kind: 0, food: 'pork', n: STACK });
-        $('.game-all').replaceChildren(...list.map(item => { const b = slotHtml(item, -1); b.querySelector('span')?.remove(); b.onclick = () => { cursorItem = cursorItem ? null : { ...item }; sound('pick'); drawCursor(); }; return b; }));
+        $('.game-all').replaceChildren(...list.map(item => { const b = slotHtml(item, -1); b.querySelector('span')?.remove(); b.onclick = () => {
+          if(touch.matches){inv[pick]={...item};drawBar();save();toggleBag(false);note(label(item),1000);return;}
+          cursorItem = cursorItem ? null : { ...item }; sound('pick'); drawCursor(); }; return b; }));
       }
       drawCursor();
     }
     function toggleBag(force) {
       const show = force ?? bag.hidden;
-      bag.hidden = !show; keys.clear(); mouse.left = false; digging = null;
+      bag.hidden = !show; keys.clear(); releasePointer();
+      if(!show) resumeFrames();
       if (show) drawBag();
       else if (cursorItem) { if (mode === 'survival') { const left = give(cursorItem); if (left) drops.push({ item: { ...cursorItem, n: left }, x: me.x, y: me.y - 1, vx: me.dir * 4, vy: -3, age: -.8 }); } cursorItem = null; drawCursor(); }
       root.focus();
@@ -807,16 +929,23 @@
     bag.addEventListener('pointermove', e => { const r = root.getBoundingClientRect(); cursorBox.style.transform = `translate(${e.clientX - r.left - 22}px, ${e.clientY - r.top - 22}px)`; });
     bag.addEventListener('pointerdown', e => { if (e.target === bag) toggleBag(false); });
     $('.game-bag').onclick = () => toggleBag();
+    let hintTimeout;
     function setMode(next) {
       mode = next; me.fly = false;
       if (mode === "creative" && !inv.slice(0,9).some(Boolean)) {
-        [6,10,3,1,4,5,7,8,9].forEach((tile,i)=>{inv[i]={tile,kind:tileKind[tile],n:STACK,glow:0}})
+        [6,10,3,1,4,5,7,13,12].forEach((tile,i)=>{inv[i]={tile,kind:tileKind[tile],n:STACK,glow:0}})
       }
       root.querySelectorAll('.game-mode button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
       if (mode === 'creative') { for (let k = mobs.length - 1; k >= 0; k--) if (mobs[k].type === 'zombie') mobs.splice(k, 1); me.hp = 20; }
-      $('.game-hint').textContent = mode === 'creative'
-        ? t('A, D — идти · пробел дважды — полёт · E — инвентарь · левая кнопка — убрать блок · правая — поставить · 1–9 — блок')
-        : t('A, D — идти · пробел — прыжок · E — инвентарь · левая кнопка — копать и бить · правая — поставить или съесть · 1–9 — блок');
+      const hint = $('.game-hint');
+      hint.textContent = touch.matches
+        ? t(mode === 'creative' ? 'Коснись блока, чтобы убрать его' : 'Удерживай блок, чтобы копать')
+        : ['A / D — идти  ·  Пробел — прыжок  ·  ЛКМ — копать  ·  ПКМ — строить',
+          'A / D — рух  ·  Пробіл — стрибок  ·  ЛКМ — копати  ·  ПКМ — будувати',
+          'A / D to walk  ·  Space to jump  ·  Left-click to dig  ·  Right-click to build'][idx];
+      hint.hidden = false;
+      clearTimeout(hintTimeout);
+      hintTimeout = setTimeout(()=>hint.hidden=true,5500);
       if (bagOpen()) { $('.game-all').replaceChildren(); drawBag(); }
       drawBar(); drawHearts(); save();
     }
@@ -849,27 +978,60 @@
     const keys = new Set();
     let spaceAt = 0;
     const pos = e => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.in = true; };
-    canvas.addEventListener('pointermove', pos);
-    canvas.addEventListener('pointerleave', () => { mouse.in = false; mouse.left = false; });
-    canvas.addEventListener('pointerdown', e => {
-      pos(e); root.focus(); canvas.setPointerCapture(e.pointerId);
-      const action = e.pointerType === "touch" && document.body.classList.contains("build") ? 2 : e.button;
-      if (me.dead) return;
-      if (action === 0) {
-        mouse.left = true; mouse.hit = false; repeat = 0;
-        // Сначала бьём моба под курсором, если он рядом.
-        const p = worldPoint(), m = mobAt(p.x, p.y);
-        if (m && Math.hypot(m.x - me.x, (m.y - m.h / 2) - (me.y - .9)) < 3.8) { mouse.hit = true; me.swing = 1; me.dir = m.x >= me.x ? 1 : -1; strike(m, mode === 'creative' ? 20 : 4, me.dir, performance.now()); }
-      }
-      if (action === 2) { const item = inv[pick], cell = cellUnder(); if (item?.food) eat(item); else if (cell) place(cell); }
+    // A movement finger and a world finger can be down at the same time.
+    let pointer = null, building = false, previous = -1;
+    function buildAt(cell) {
+      if (!cell || previous === cell.i) return;
+      previous = cell.i;
+      if (!cell.reach) return note(t('Подойди ближе'),900);
+      if (!inv[pick]) return note(t('Выбери блок на панели'),1000);
+      if (inv[pick].food) return eat(inv[pick]);
+      if (!place(cell) && !map.tile[cell.i]) note(t('Ставь рядом с другим блоком'),1000);
+    }
+    function releasePointer(e) {
+      if (e && pointer !== e.pointerId) return;
+      pointer = null; building = false; previous = -1;
+      mouse.left = false; mouse.hit = false; digging = null;
+      if (e?.pointerType !== 'mouse') mouse.in = false;
+    }
+    canvas.addEventListener('pointermove', e => {
+      if (e.pointerId === pointer) {
+        pos(e);
+        if (building) buildAt(cellUnder());
+      } else if (pointer === null && e.pointerType === 'mouse') pos(e);
     });
-    canvas.addEventListener('pointerup', e => { if (e.button === 0) { mouse.left = false; mouse.hit = false; } });
+    canvas.addEventListener('pointerleave', () => { if(pointer===null) mouse.in=false; });
+    canvas.addEventListener('pointerdown', e => {
+      if (me.dead || pointer!==null || bagOpen()) return;
+      pointer=e.pointerId;
+      pos(e); root.focus(); canvas.setPointerCapture(pointer);
+      const cell=cellUnder(), p=worldPoint(), m=mobAt(p.x,p.y);
+      const finger=e.pointerType !== 'mouse';
+      if (finger && !cell?.reach) return note(t('Подойди ближе'),950);
+      if (e.button===2 || (finger && !m && cell && !map.tile[cell.i])) {
+        building = finger && !inv[pick]?.food;
+        buildAt(cell);
+        return;
+      }
+      if(e.button !== 0) return;
+      mouse.left = true; mouse.hit = false; repeat = 0;
+      if (m && Math.hypot(m.x-me.x,(m.y-m.h/2)-(me.y-.9)) < 3.8) {
+        mouse.hit=true;me.swing=1;me.dir=m.x>=me.x?1:-1;
+        strike(m,mode==='creative'?20:4,me.dir,performance.now());
+      } else if (finger && mode === 'creative') {
+        // A short tap can start and finish between two animation frames.
+        dig(0);
+        const hint = $('.game-hint');
+        if(!hint.hidden) hint.textContent=t('Коснись пустого места рядом с землёй, чтобы строить');
+      }
+    });
+    for(const event of ['pointercancel','lostpointercapture','pointerup']) canvas.addEventListener(event,releasePointer);
     canvas.addEventListener('contextmenu', e => e.preventDefault());
     canvas.addEventListener('wheel', e => { e.preventDefault(); pick = (pick + (e.deltaY > 0 ? 1 : -1) + 9) % 9; drawBar(); }, { passive: false });
     const down = e => {
       if (!root.isConnected || document.querySelector('dialog[open]') || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
       const k = e.key.toLowerCase();
-      if (k === 'escape') { e.preventDefault(); e.stopPropagation(); if (bagOpen()) toggleBag(false); else close(); return; }
+      if (k === 'escape') { e.preventDefault(); e.stopPropagation(); if (bagOpen()) toggleBag(false); else $('.game-exit').click(); return; }
       if (e.ctrlKey || e.altKey || e.metaKey) return;
       if ((k === 'e' || k === 'у') && !me.dead) { e.preventDefault(); e.stopPropagation(); toggleBag(); return; }
       if (/^[1-9]$/.test(k)) { pick = +k - 1; drawBar(); if (bagOpen()) drawBag(); e.preventDefault(); e.stopPropagation(); return; }
@@ -880,7 +1042,7 @@
       }
     };
     const up = e => keys.delete(e.key.toLowerCase());
-    const blur = () => { keys.clear(); mouse.left = false; };
+    const blur = () => { keys.clear(); releasePointer(); };
     window.addEventListener('keydown', down, true);
     window.addEventListener('keyup', up, true);
     window.addEventListener('blur', blur);
@@ -902,10 +1064,15 @@
       where: () => ({ x: me.x, y: me.y, dir: me.dir, w: 0, g: 1 }),
     });
     if (snap) note(t('Вы в гостях у {{name}}. Всё, что вы строите, сохраняется у друга', { name: coop.hostName || t('друга') }), 6000);
-    const timer = setInterval(() => { save(); flush(); }, 6000);
+    window.addEventListener('pagehide',save);
+    const timer = setInterval(() => { if(raf) { save(); flush(); } }, 6000);
 
     for (let k = stash.length - 1; k >= 0; k--) { const tile = names.findIndex(([n, p]) => n + JSON.stringify(p) === stash[k].block) + 1; if (tile) { give({ tile, kind: tileKind[tile], glow: glowOf(tile) }, stash[k].n); stash.splice(k, 1); } }
     setMode(mode);
+    if (hour >= 7 && hour < 19) {
+      const c = Math.floor(me.x) - 3, floor = c>0 ? spot(c, Math.floor(me.y)) : null;
+      if (c>0 && floor!==null && floor<me.y+4 && !map.tile[(floor-1)*map.cols+c]) spawn('pig',c,floor);
+    }
     drawHearts();
     root.focus();
     raf = requestAnimationFrame(frame);
@@ -913,11 +1080,22 @@
     if (dirty.size) flush();
     const self = game = {
       id,
+      release() { blur(); save(); },
+      control(key, pressed) {
+        if (!pressed) keys.delete(key);
+        else if (!bagOpen() && !me.dead) {
+          keys.add(key);
+          if(key === 'w' && me.ground) { me.vy=-JUMP; me.ground=false; }
+        }
+      },
       coop: () => ({ role: coop?.role || '', others: [...others.entries()].map(([tag, o]) => ({ tag, name: o.name, x: +o.tx.toFixed(2), y: +o.ty.toFixed(2), seen: o.seen })) }),
       close() {
         coop?.leave();
         if (cursorItem) toggleBag(false);
-        save(); cancelAnimationFrame(raf); clearInterval(timer); clearTimeout(noteTimer);
+        window.removeEventListener('pagehide',save);
+        pauseDialog.removeEventListener('close',resumeFrames);
+        document.removeEventListener('visibilitychange',resumeFrames);
+        save(); cancelAnimationFrame(raf); clearInterval(timer); clearTimeout(noteTimer); clearTimeout(hintTimeout);
         window.removeEventListener('keydown', down, true); window.removeEventListener('keyup', up, true); window.removeEventListener('blur', blur);
         root.remove(); sound('close');
         const done = flush(true);
@@ -932,7 +1110,7 @@
       mode: setMode,
       flush: () => flush(),
       // Для проверок: сломать блок (tile = 0) или поставить плитку tile.
-      edit: (c, r, tile) => { const i = r * map.cols + c; if (!tile) { if (map.tile[i]) breakCell(i); return; } map.tile[i] = tile; map.kind[i] = tileKind[tile] === 255 ? 1 : tileKind[tile]; map.placed[i] = 1; paintFront(i); record(i); relight(); save(); },
+      edit: (c, r, tile) => { const i = r * map.cols + c; if (!tile) { if (map.tile[i]) breakCell(i); return; } map.tile[i] = tile; map.kind[i] = tileKind[tile] === 255 ? 1 : tileKind[tile]; map.placed[i] = 1; if(glowOf(tile)) map.emit.set(i,glowOf(tile)); paintFront(i); record(i); relight(); save(); },
     };
   }
   function close() { const g = game; game = null; g?.close(); }

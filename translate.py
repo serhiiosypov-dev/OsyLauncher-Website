@@ -1,14 +1,28 @@
+"""Render Ukrainian and English versions from public/index.html."""
+import json
 import re
 from pathlib import Path
-src=Path('public/index.html').read_text()
-rows=[line.split('|') for line in Path('translations.txt').read_text().splitlines()]
-for n,lang in enumerate(['en','uk']):
-    it=iter(rows)
-    html=re.sub(r'(?<=>)[^<>]*[а-яА-ЯёЁ][^<>]*(?=<)',lambda m:next(it)[n],src)
-    assert next(it,None)==None
-    html=html.replace('lang="ru"',f'lang="{lang}"')
-    labels=['Language','Play video','Launcher overview','Dig and build','Zoom','Home','Close','Screenshot'] if n==0 else ['Мова','Дивитися відео','Огляд лаунчера','Копати й будувати','Збільшити','Головна','Закрити','Знімок екрана']
-    attrs=iter([rows[4][n]]+labels)
-    html=re.sub(r'"[^"<>]*[а-яА-ЯёЁ][^"<>]*"(?=[ >])',lambda m:'"'+next(attrs)+'"',html)
-    for name in ['home','game']: html=html.replace(name+'.png',name+'-'+lang+'.png')
-    Path('public/'+lang+'.html').write_text(html)
+from html import escape
+
+directory = Path(__file__).parent
+public = directory / 'public'
+src = (public / 'index.html').read_text(encoding='utf-8')
+words = json.loads((directory / 'translations.json').read_text(encoding='utf-8'))
+
+
+def translate(match):
+    original = match[0]
+    key = original.strip()
+    if not re.search('[а-яА-ЯёЁ]', key):
+        return original
+    return original.replace(key, escape(words[key][column], quote=True))
+
+
+for column, lang in enumerate(('en','uk')):
+    html = re.sub(r'(?<=>)[^<>]+(?=<)|(?<=")[^"<>]+(?=")', translate, src)
+    html = html.replace('lang="ru"', f'lang="{lang}"')
+    html = html.replace('class="brand" href="./"', f'class="brand" href="{lang}.html"')
+    html = html.replace(f'value="{lang}"', f'value="{lang}" selected')
+    for asset in ('home.png','preview.jpg','valley.jpg'):
+        html = html.replace(asset, asset.replace('.', f'-{lang}.'))
+    (public / f'{lang}.html').write_text(html, encoding='utf-8')

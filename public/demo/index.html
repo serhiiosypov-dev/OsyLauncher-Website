@@ -1,41 +1,25 @@
 <!doctype html>
+<html lang="ru">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OsyLauncher</title>
-<link rel="stylesheet" href="play.css">
-<style>
-*{box-sizing:border-box;touch-action:none;user-select:none}
-[hidden]{display:none!important}
-body{background:#202225;color:white;font:16px "Segoe UI",sans-serif;margin:0;overflow:hidden}
-button{color:white;background:#44484a;border:0;padding:10px;font:inherit;cursor:pointer}
-button.on,.primary,.build #place{background:#669036}
-p,h2,h3{margin:0 0 8px}
-#pad{display:none;position:absolute;bottom:8px;left:8px;right:8px;z-index:5;gap:6px;pointer-events:none}
-#pad button{pointer-events:auto;font:bold 22px sans-serif;background:#111b;width:46px}
-#pad #place{margin-left:auto}
-.build #pad #place{background:#669036}
-.game-inv-box{touch-action:pan-y}
-@media(pointer:coarse),(max-width:740px){
-#pad{display:flex}
-body:has(.game-inv:not([hidden]),.game-dead:not([hidden])) #pad,.game-hint{display:none}
-.game-top{justify-content:center;gap:4px;left:2px;right:2px;top:6px}
-.game-top button{padding:7px 4px;font-size:clamp(10px,2.7vw,14px)}
-.game-bar{bottom:59px}
-.game-hearts{bottom:110px}
-}
-@media(max-width:480px),(max-height:490px){.game-inv-box,.game-bar{zoom:.69}.game-hearts{bottom:86px}.game-bar{bottom:83px}}
-</style>
-<body><div id="host" style="position:absolute;inset:0"></div>
-<div id="pad"><button data-key="a">◀</button><button data-key="d">▶</button><button data-key=" ">▲</button><button id="place">▦</button></div>
-<script src="scene.js"></script><script src="skin.js"></script><script src="i18n-uk.js"></script><script src="i18n.js"></script><script src="game.js"></script>
-<script>
-osyGame.open({host:document.querySelector('#host'),id:'browser',biome:'plains',skin:osySkin.starter('Osy'),onClose:()=>parent.postMessage('exit-demo',location.origin)})
-document.querySelector('.game').focus()
-for(const button of document.querySelectorAll('[data-key]')){
-  function key(type){window.dispatchEvent(new KeyboardEvent(type,{key:button.dataset.key}))}
-  button.onpointerdown=e=>{button.setPointerCapture(e.pointerId);key('keydown')}
-  button.onlostpointercapture=()=>key('keyup')
-}
-document.querySelector('#place').onclick=()=>document.body.classList.toggle('build')
-</script>
-
+<link rel="stylesheet" href="../fonts/text.css">
+<link rel="stylesheet" href="play.css?v=3">
+<link rel="stylesheet" href="controls.css">
+<body>
+<div id="host"></div>
+<div id="pad">
+  <button data-key="a" data-label="Влево"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+  <button data-key="d" data-label="Вправо"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+  <button data-key="w" data-label="Прыжок"><svg viewBox="0 0 24 24"><path d="M4 13 12 5l8 8M12 5v16"/></svg></button>
+</div>
+<dialog id="pause">
+  <h2 data-text="Пауза"></h2>
+  <p data-text="Подсказка"></p>
+  <button id="resume" class="primary" data-text="Продолжить"></button>
+  <button id="leave" data-text="Выйти"></button>
+</dialog>
+<script src="skin.js"></script>
+<script src="game.js?v=3"></script>
+<script src="controls.js"></script>
+</body></html>

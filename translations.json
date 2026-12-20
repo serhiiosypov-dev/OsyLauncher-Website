@@ -1,0 +1,302 @@
+{
+  "OsyLauncher — лаунчер Minecraft для Windows": [
+    "OsyLauncher — Minecraft launcher for Windows",
+    "OsyLauncher — лаунчер Minecraft для Windows"
+  ],
+  "Обзор": [
+    "Overview",
+    "Огляд"
+  ],
+  "Играть": [
+    "Play",
+    "Грати"
+  ],
+  "Установка": [
+    "Setup",
+    "Встановлення"
+  ],
+  "Скачать для Windows": [
+    "Download for Windows",
+    "Завантажити для Windows"
+  ],
+  "Бесплатно · GitHub Releases": [
+    "Free · GitHub Releases",
+    "Безкоштовно · GitHub Releases"
+  ],
+  "Проверить установщик": [
+    "Check the installer",
+    "Перевірити інсталятор"
+  ],
+  "ДЕМО В БРАУЗЕРЕ": [
+    "BROWSER DEMO",
+    "ДЕМО В БРАУЗЕРІ"
+  ],
+  "Копать и строить": [
+    "Dig and build",
+    "Копати й будувати"
+  ],
+  "Начать игру": [
+    "Start playing",
+    "Почати гру"
+  ],
+  "Управление": [
+    "Controls",
+    "Керування"
+  ],
+  "ОБЗОР ЛАУНЧЕРА": [
+    "LAUNCHER TOUR",
+    "ОГЛЯД ЛАУНЧЕРА"
+  ],
+  "Что внутри OsyLauncher": [
+    "Inside OsyLauncher",
+    "Що всередині OsyLauncher"
+  ],
+  "Твой мир на главной": [
+    "Your world on the home screen",
+    "Твій світ на головній"
+  ],
+  "Пейзаж меняется вместе с миром. На экране появится место, где ты вышел из игры.": [
+    "The landscape follows your world. See the exact spot where you left the game.",
+    "Краєвид змінюється разом зі світом. На екрані побачиш місце, де вийшов із гри."
+  ],
+  "Открой мини-игру прямо в лаунчере. Строй в творческом режиме или переживи ночь с зомби.": [
+    "Play right in the launcher. Build in creative mode or survive a night of zombies.",
+    "Грай просто в лаунчері. Будуй у творчому режимі або переживи ніч із зомбі."
+  ],
+  "Игра с друзьями": [
+    "Play with friends",
+    "Гра з друзями"
+  ],
+  "Пригласи друзей по коду, общайся в чате и заходи в их миры без настройки портов.": [
+    "Invite friends by code, chat and join their worlds without port forwarding.",
+    "Запрошуй друзів за кодом, спілкуйся в чаті й заходь у їхні світи без налаштування портів."
+  ],
+  "Редактор скинов": [
+    "Skin editor",
+    "Редактор скінів"
+  ],
+  "Рисуй на 3D-модели или развёртке. Друзья с OsyLauncher увидят твой скин в игре.": [
+    "Paint on a 3D model or a flat template. Friends using OsyLauncher see your skin in the game.",
+    "Малюй на 3D-моделі чи розгортці. Друзі з OsyLauncher побачать твій скін у грі."
+  ],
+  "ВОЗМОЖНОСТИ": [
+    "FEATURES",
+    "МОЖЛИВОСТІ"
+  ],
+  "Настрой игру под себя": [
+    "Make Minecraft your own",
+    "Налаштуй гру під себе"
+  ],
+  "Готовые сборки": [
+    "Modpacks",
+    "Готові збірки"
+  ],
+  "Выбери сборку на Modrinth или создай свою на Vanilla, Fabric, Quilt, Forge или NeoForge.": [
+    "Pick a Modrinth pack or start with Vanilla, Fabric, Quilt, Forge or NeoForge.",
+    "Обери збірку на Modrinth або створи власну на Vanilla, Fabric, Quilt, Forge чи NeoForge."
+  ],
+  "Моды и шейдеры": [
+    "Mods and shaders",
+    "Моди й шейдери"
+  ],
+  "Найди ресурспаки и шейдеры в каталоге. Обновляй моды, откатывай версии или отключай их без удаления.": [
+    "Browse resource packs and shaders. Update, roll back or disable mods without removing them.",
+    "Знайди ресурспаки й шейдери. Оновлюй моди, повертай попередні версії або вимикай без видалення."
+  ],
+  "Установка Java": [
+    "Java setup",
+    "Встановлення Java"
+  ],
+  "Выбери версию Minecraft. Лаунчер сам установит нужную Java и проверит файлы перед запуском.": [
+    "Choose a Minecraft version. The launcher installs Java and checks your files before launch.",
+    "Вибери версію Minecraft. Лаунчер встановить потрібну Java й перевірить файли перед запуском."
+  ],
+  "Копии миров": [
+    "World backups",
+    "Копії світів"
+  ],
+  "Сделай копию мира перед экспериментами. Сборку можно перенести на другой компьютер одним файлом.": [
+    "Back up your world before experimenting. Move a modpack to another PC as one file.",
+    "Збережи копію світу перед експериментами. Перенеси збірку на інший комп’ютер одним файлом."
+  ],
+  "Статистика игры": [
+    "Play time",
+    "Статистика гри"
+  ],
+  "Следи за временем в каждой сборке и открывай скриншоты прямо из лаунчера.": [
+    "Track time in each instance and open your screenshots right in the launcher.",
+    "Стеж за часом у кожній збірці та відкривай знімки екрана прямо з лаунчера."
+  ],
+  "Разбор сбоев": [
+    "Crash reports",
+    "Аналіз збоїв"
+  ],
+  "Если игра вылетела, лаунчер прочитает журнал Minecraft и подскажет вероятную причину.": [
+    "If Minecraft crashes, the launcher reads the log and suggests a likely cause.",
+    "Якщо гра вилетіла, лаунчер прочитає журнал і підкаже ймовірну причину."
+  ],
+  "ПЕРЕД УСТАНОВКОЙ": [
+    "BEFORE INSTALLING",
+    "ПЕРЕД ВСТАНОВЛЕННЯМ"
+  ],
+  "Проверка файла": [
+    "Check your download",
+    "Перевірка файлу"
+  ],
+  "Установщик версии 1.25.0 без цифровой подписи. Windows может показать предупреждение о неизвестном издателе.": [
+    "The 1.25.0 installer is unsigned. Windows may show an unknown publisher warning.",
+    "Інсталятор версії 1.25.0 не має цифрового підпису. Windows може показати попередження про невідомого видавця."
+  ],
+  "Проверить на VirusTotal": [
+    "Check on VirusTotal",
+    "Перевірити на VirusTotal"
+  ],
+  "ПЕРВЫЙ ЗАПУСК": [
+    "GETTING STARTED",
+    "ПЕРШИЙ ЗАПУСК"
+  ],
+  "Как начать играть": [
+    "How to start playing",
+    "Як почати грати"
+  ],
+  "Как установить OsyLauncher?": [
+    "How do I install OsyLauncher?",
+    "Як встановити OsyLauncher?"
+  ],
+  "Проверь установщик для Windows перед запуском. Следуй подсказкам, затем открой лаунчер и добавь аккаунт.": [
+    "Check the Windows installer before running it. Follow the setup wizard, open the launcher and add an account.",
+    "Перевір інсталятор для Windows перед запуском. Виконай підказки майстра, відкрий лаунчер і додай обліковий запис."
+  ],
+  "Как создать сборку?": [
+    "How do I create an instance?",
+    "Як створити збірку?"
+  ],
+  "Нажми «+» рядом со сборками, выбери версию Minecraft и загрузчик. Для игры без модов подойдёт Vanilla. Для модов есть Fabric, Quilt, Forge и NeoForge. Нажми «Играть».": [
+    "Click + next to your instances. Choose Minecraft and a loader. Use Vanilla for an unmodified game or Fabric, Quilt, Forge or NeoForge for mods. Click Play.",
+    "Натисни «+» біля збірок. Обери версію Minecraft і завантажувач. Для гри без модів підійде Vanilla, для модів є Fabric, Quilt, Forge і NeoForge. Натисни «Грати»."
+  ],
+  "Как играть вместе?": [
+    "How do I join friends?",
+    "Як грати разом?"
+  ],
+  "Открой «Друзья» и обменяйся с другом 16-значным кодом. Когда друг откроет свой мир, присоединись через лаунчер. OsyLauncher установит ту же сборку и моды.": [
+    "Open Friends and share a 16-character code. Join when your friend opens their world. The launcher installs the matching pack and mods.",
+    "Відкрий «Друзі» й обміняйся з другом 16-значним кодом. Коли друг відкриє світ, приєднайся через лаунчер. Він встановить ту саму збірку й моди."
+  ],
+  "Как поменять язык и оформление?": [
+    "Can I change the language and theme?",
+    "Як змінити мову й оформлення?"
+  ],
+  "Открой настройки лаунчера. Выбери русский, украинский или английский язык и одну из восьми тем на основе материалов Minecraft.": [
+    "Open Settings to choose Russian, Ukrainian or English and one of eight themes inspired by Minecraft materials.",
+    "У налаштуваннях обери українську, російську чи англійську мову й одну з восьми тем на основі матеріалів Minecraft."
+  ],
+  "Следи за обновлениями": [
+    "Stay up to date",
+    "Стеж за оновленнями"
+  ],
+  "Новости в Telegram, новые версии на GitHub.": [
+    "News on Telegram and releases on GitHub.",
+    "Новини в Telegram, нові версії на GitHub."
+  ],
+  "OsyLauncher · Независимый проект, не связан с Mojang или Microsoft.": [
+    "OsyLauncher is an independent project unaffiliated with Mojang or Microsoft.",
+    "OsyLauncher — незалежний проєкт, не пов’язаний з Mojang або Microsoft."
+  ],
+  "Язык": [
+    "Language",
+    "Мова"
+  ],
+  "Смотреть видео об OsyLauncher, 1 минута 23 секунды": [
+    "Play OsyLauncher video, 1 minute 23 seconds",
+    "Дивитися відео, 1 хвилина 23 секунди"
+  ],
+  "Обзор OsyLauncher": [
+    "OsyLauncher overview",
+    "Огляд OsyLauncher"
+  ],
+  "Увеличить скриншот": [
+    "Zoom screenshot",
+    "Збільшити знімок"
+  ],
+  "Главный экран лаунчера": [
+    "Launcher home",
+    "Головний екран"
+  ],
+  "Закрыть": [
+    "Close",
+    "Закрити"
+  ],
+  "Скриншот лаунчера": [
+    "Screenshot",
+    "Знімок екрана"
+  ],
+  "Скачайте OsyLauncher для Windows. Собирайте моды с Modrinth, рисуйте скины и заходите в мир друзей.": [
+    "Build your own modded Minecraft, design a skin and join friends in one click.",
+    "Збери свій Minecraft з модами, намалюй скін і приєднуйся до друзів одним натисканням."
+  ],
+  "Собери свой Minecraft с модами, создай скин и заходи в мир друзей в один клик.": [
+    "Build your own modded Minecraft, design a skin and join friends in one click.",
+    "Збери свій Minecraft з модами, створи скін і приєднуйся до друзів одним натисканням."
+  ],
+  "Демо": [
+    "Demo",
+    "Демо"
+  ],
+  "Попробуй мини-игру из лаунчера. Построй дом в творческом режиме или переживи ночь в выживании. Мир сохранится в этом браузере.": [
+    "Try the launcher mini-game. Build a home in creative mode or survive the night. Your world stays in this browser.",
+    "Спробуй мінігру з лаунчера. Збудуй дім у творчому режимі або переживи ніч у виживанні. Світ збережеться в цьому браузері."
+  ],
+  "На телефоне коснись блока, чтобы убрать его. В выживании удерживай палец. Выбери материал внизу и коснись свободного места рядом с блоком, чтобы построить. На ПК двигайся клавишами A и D, прыгай пробелом. Левая кнопка мыши копает, правая ставит блок.": [
+    "On mobile, tap a block to remove it or hold in survival. Pick a material below and tap an empty space next to a block to build. On PC, move with A and D and jump with Space. Left-click to dig, right-click to build.",
+    "На телефоні торкнися блока, щоб прибрати його. У виживанні утримуй палець. Вибери матеріал унизу й торкнися вільного місця поруч із блоком. На ПК рухайся клавішами A і D, стрибай пробілом. Ліва кнопка миші копає, права ставить блок."
+  ],
+  "Проверка": [
+    "File check",
+    "Перевірка"
+  ],
+  "Смотреть обзор": [
+    "Watch overview",
+    "Дивитися огляд"
+  ],
+  "Ночная тайга": [
+    "Night taiga",
+    "Нічна тайга"
+  ],
+  "Вишнёвый закат": [
+    "Cherry sunset",
+    "Вишневий захід"
+  ],
+  "Утро на равнине": [
+    "Morning plains",
+    "Ранок на рівнині"
+  ],
+  "Сменить пейзаж": [
+    "Change scenery",
+    "Змінити краєвид"
+  ],
+  "20 декабря 2026 года Microsoft Defender не обнаружил угроз в этом файле. Версия баз 1.467.91.0. Один сканер не может гарантировать безопасность.": [
+    "Microsoft Defender found no threats in this file on December 20, 2026, using definitions 1.467.91.0. One scan cannot guarantee safety.",
+    "20 грудня 2026 року Microsoft Defender не виявив загроз у цьому файлі. Версія баз 1.467.91.0. Один сканер не гарантує безпеки."
+  ],
+  "Исходный код": [
+    "Source code",
+    "Вихідний код"
+  ],
+  "Сравни скачанный файл с релизом на GitHub. Файл останется на устройстве. Совпадение хеша подтверждает только идентичность файлов.": [
+    "Compare your file with the GitHub release. The file stays on your device. A hash match only confirms that the files are identical.",
+    "Порівняй файл із релізом на GitHub. Файл залишиться на пристрої. Збіг хешів підтверджує лише ідентичність файлів."
+  ],
+  "Выбрать файл": [
+    "Choose file",
+    "Вибрати файл"
+  ],
+  "20 декабря 2026 года в отчёте VirusTotal файл отметили 2 из 66 движков. Rising сообщил о трояне, Trapmine отметил подозрительный файл. Причина не установлена.": [
+    "On December 20, 2026, the VirusTotal report showed 2 of 66 engines flagging this file. Rising reported a Trojan and Trapmine flagged it as suspicious. The cause is unconfirmed.",
+    "20 грудня 2026 року у звіті VirusTotal файл позначили 2 з 66 рушіїв. Rising повідомив про трояна, Trapmine позначив файл як підозрілий. Причину не встановлено."
+  ],
+  "Если антивирус предупреждает об угрозе, не запускай файл до выяснения причин.": [
+    "If your antivirus flags the file, do not run it until the alert is resolved.",
+    "Якщо антивірус попереджає про загрозу, не запускай файл до з’ясування причин."
+  ]
+}

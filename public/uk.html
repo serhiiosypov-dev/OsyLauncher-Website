@@ -1,34 +1,39 @@
 <!doctype html>
 <html lang="uk">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OsyLauncher — лаунчер Minecraft для Windows</title>
 <meta name="description" content="Збери свій Minecraft з модами, намалюй скін і приєднуйся до друзів одним натисканням.">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
-<header><nav><strong><img src="icon.png" width="38" alt="">OsyLauncher</strong>
-<a href="#tour">Огляд</a><a href="#demo">Грати</a><a class="setup" href="#help">Встановлення</a><a href="https://t.me/osylauncher"><img width="23" src="telegram.svg" alt="">Telegram</a><select id="lang" aria-label="Мова"><option value="ru">RU</option><option value="uk">UA</option><option value="en">EN</option></select></nav></header>
+<link rel="stylesheet" href="fonts/text.css">
+<link rel="stylesheet" href="style.css?v=3">
+<body>
+<header><nav><a class="brand" href="uk.html"><img src="icon.png" width="38" alt="">OsyLauncher</a>
+<a href="#demo">Грати</a><a href="#tour">Огляд</a><a href="#verify">Перевірка</a><a class="setup" href="#help">Встановлення</a><a class="social" aria-label="Telegram" href="https://t.me/osylauncher"><img width="23" src="telegram.svg" alt=""></a><a aria-label="GitHub" class="social" href="https://github.com/serhiiosypov-dev/OsyLauncher"><img width="23" src="github.svg" alt=""></a><select id="lang" aria-label="Мова"><option value="ru">RU</option><option value="uk" selected>UA</option><option value="en">EN</option></select></nav></header>
 <main>
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap lead">
 <div class="intro">
 <small><img src="diamond.svg" alt=""> MINECRAFT JAVA EDITION</small>
 <h1>Osy<span>Launcher</span></h1>
-<p>Збери свій Minecraft з модами, намалюй скін і приєднуйся до друзів одним натисканням.</p>
-<a id="download" href="https://github.com/serhiiosypov-dev/OsyLauncher/releases/latest"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M0 3L9 2V9H0ZM11 1.8L20 0V9H11ZM0 11H9V18L0 17ZM11 11H20V20L11 18.2Z"/></svg> Завантажити для Windows</a>
-<a class="try" href="#demo"><img width="24" src="pickaxe.svg" alt="">Грати в браузері</a><div id="version">Безкоштовно · GitHub Releases</div><a class="check" href="#verify">Перевірити інсталятор</a>
+<p>Збери свій Minecraft з модами, створи скін і приєднуйся до друзів одним натисканням.</p>
+<div class="actions"><a id="download" class="button primary" href="https://github.com/serhiiosypov-dev/OsyLauncher/releases/download/v1.25.0/OsyLauncher-Setup-1.25.0.exe"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M0 3L9 2V9H0ZM11 1.8L20 0V9H11ZM0 11H9V18L0 17ZM11 11H20V20L11 18.2Z"/></svg> Завантажити для Windows</a>
+<a class="button try" href="#demo"><img width="24" src="pickaxe.svg" alt="">Демо</a></div><div class="meta"><div id="version">Безкоштовно · GitHub Releases</div><a class="check" href="#verify">Перевірити інсталятор<span id="count" hidden>VirusTotal 2/66</span></a></div>
 </div>
 
 <div class="movie">
-<button id="play" aria-label="Дивитися відео"><img src="poster.webp" fetchpriority="high" alt=""><b>▶</b><em>1:23</em></button>
-<video hidden controls playsinline preload="none" poster="poster.webp" aria-label="Огляд лаунчера"></video>
+<button id="play" aria-label="Дивитися відео, 1 хвилина 23 секунди"><img src="preview-uk.jpg" fetchpriority="high" alt=""><b><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M4 1L19 10L4 19Z"/></svg>Дивитися огляд</b><em>1:23</em></button>
+<video hidden controls playsinline preload="none" poster="preview-uk.jpg" aria-label="Огляд OsyLauncher"></video>
 </div>
-</div></section>
+</div>
+<div class="landscapes wrap"><div class="swatches">
+<button data-theme="taiga" aria-pressed="true" title="Нічна тайга"><img alt="Нічна тайга" src="taiga-scene.png"></button><button data-theme="cherry" aria-pressed="false" title="Вишневий захід"><img alt="Вишневий захід" src="cherry-scene.png"></button><button data-theme="plains" aria-pressed="false" title="Ранок на рівнині"><img alt="Ранок на рівнині" src="plains-scene.png"></button></div><span>Змінити краєвид</span></div>
+</section>
 <section class="wrap" id="demo">
 <div><small>ДЕМО В БРАУЗЕРІ</small><h2>Копати й будувати</h2>
-<p>Переживи першу ніч або збудуй дім у творчому режимі. Цей світ зберігається лише в браузері.</p>
-<button id="start"><img src="pickaxe.svg" width="30" alt="">Почати гру</button>
-<details><summary>Керування</summary>Рухайся клавішами A і D, стрибай пробілом. Утримуй ліву кнопку миші, щоб копати. Права ставить блок. На телефоні утримуй палець на блоці або ввімкни ▦ для будівництва.</details></div>
-<img loading="lazy" src="game-uk.png" alt="Копати й будувати"></section>
+<p>Спробуй мінігру з лаунчера. Збудуй дім у творчому режимі або переживи ніч у виживанні. Світ збережеться в цьому браузері.</p>
+<button id="start" class="button primary"><img src="pickaxe.svg" width="25" height="25" alt="">Почати гру</button>
+<details><summary>Керування</summary>На телефоні торкнися блока, щоб прибрати його. У виживанні утримуй палець. Вибери матеріал унизу й торкнися вільного місця поруч із блоком. На ПК рухайся клавішами A і D, стрибай пробілом. Ліва кнопка миші копає, права ставить блок.</details></div>
+<button class="demo-shot" aria-label="Почати гру"><img loading="lazy" width="1560" height="996" src="valley-uk.jpg" alt="Копати й будувати"></button></section>
 <section class="wrap" id="tour">
 <small>ОГЛЯД ЛАУНЧЕРА</small>
 <h2>Що всередині OsyLauncher</h2>
@@ -38,17 +43,23 @@
 <button><img src="pickaxe.svg" alt=""><span>Копати й будувати<i>Грай просто в лаунчері. Будуй у творчому режимі або переживи ніч із зомбі.</i></span></button>
 <button><img src="heads.svg" alt=""><span>Гра з друзями<i>Запрошуй друзів за кодом, спілкуйся в чаті й заходь у їхні світи без налаштування портів.</i></span></button>
 <button><img src="tunic.svg" alt=""><span>Редактор скінів<i>Малюй на 3D-моделі чи розгортці. Друзі з OsyLauncher побачать твій скін у грі.</i></span></button>
-</figcaption>
-<button id="zoom" aria-label="Збільшити"><img id="shot" loading="lazy" src="home-uk.png" alt="Головна"></button>
+</figcaption><div id="description" aria-live="polite"></div>
+<button id="zoom" aria-label="Збільшити знімок"><img id="shot" loading="lazy" src="home-uk.png" alt="Головний екран"></button>
 </figure></section>
 <section class="wrap" id="features"><small>МОЖЛИВОСТІ</small><h2>Налаштуй гру під себе</h2><div class="grid">
 <div><img src="chest.svg" alt=""><h3>Готові збірки</h3>Обери збірку на Modrinth або створи власну на Vanilla, Fabric, Quilt, Forge чи NeoForge.</div><div><img src="brush.svg" alt=""><h3>Моди й шейдери</h3>Знайди ресурспаки й шейдери. Оновлюй моди, повертай попередні версії або вимикай без видалення.</div><div><img src="rocket.svg" alt=""><h3>Встановлення Java</h3>Вибери версію Minecraft. Лаунчер встановить потрібну Java й перевірить файли перед запуском.</div><div><img src="book.svg" alt=""><h3>Копії світів</h3>Збережи копію світу перед експериментами. Перенеси збірку на інший комп’ютер одним файлом.</div><div><img src="clock.svg" alt=""><h3>Статистика гри</h3>Стеж за часом у кожній збірці та відкривай знімки екрана прямо з лаунчера.</div><div><img src="anvil.svg" alt=""><h3>Аналіз збоїв</h3>Якщо гра вилетіла, лаунчер прочитає журнал і підкаже ймовірну причину.</div></div></section>
 <section class="wrap" id="verify">
 <small>ПЕРЕД ВСТАНОВЛЕННЯМ</small><h2>Перевірка файлу</h2>
 <div class="safe"><div><h3 id="filename">GitHub Releases</h3>
+<p id="detections" hidden>20 грудня 2026 року у звіті VirusTotal файл позначили 2 з 66 рушіїв. Rising повідомив про трояна, Trapmine позначив файл як підозрілий. Причину не встановлено.</p>
+<p id="scan" hidden>20 грудня 2026 року Microsoft Defender не виявив загроз у цьому файлі. Версія баз 1.467.91.0. Один сканер не гарантує безпеки.</p>
 <p id="unsigned" hidden>Інсталятор версії 1.25.0 не має цифрового підпису. Windows може показати попередження про невідомого видавця.</p>
-<p>Автор повідомив про виявлення трояна на VirusTotal. Причину не підтверджено. Якщо антивірус попереджає про загрозу, не запускай файл до з’ясування причин.</p></div>
-<div><b>SHA-256</b><code>—</code><a id="vt" href="https://www.virustotal.com/gui/home/search" target="_blank" rel="noopener">Перевірити на VirusTotal</a></div></div></section>
+<p>Якщо антивірус попереджає про загрозу, не запускай файл до з’ясування причин.</p>
+<div class="sources"><a id="release" href="https://github.com/serhiiosypov-dev/OsyLauncher/releases/tag/v1.25.0"><img width="18" src="github.svg" alt="">GitHub Releases</a>
+<a id="source" href="https://github.com/serhiiosypov-dev/OsyLauncher/tree/v1.25.0">Вихідний код</a></div></div>
+<div class="local"><b>SHA-256</b><code>—</code><p>Порівняй файл із релізом на GitHub. Файл залишиться на пристрої. Збіг хешів підтверджує лише ідентичність файлів.</p>
+<div class="actions"><button id="compare" class="button" disabled>Вибрати файл</button><input id="binary" type="file" hidden>
+<a class="button" id="vt" href="https://www.virustotal.com/gui/home/search" target="_blank" rel="noopener">Перевірити на VirusTotal</a></div><output id="result" aria-live="polite"></output></div></div></section>
 <article class="wrap" id="help"><small>ПЕРШИЙ ЗАПУСК</small>
 <h2>Як почати грати</h2>
 <details open><summary>Як встановити OsyLauncher?</summary>Перевір інсталятор для Windows перед запуском. Виконай підказки майстра, відкрий лаунчер і додай обліковий запис.</details>
@@ -59,6 +70,6 @@
 <aside class="wrap"><img src="compass.svg" alt=""><div><h3>Стеж за оновленнями</h3>Новини в Telegram, нові версії на GitHub.</div><a href="https://t.me/osylauncher"><img width="23" src="telegram.svg" alt="">Telegram</a><a href="https://github.com/serhiiosypov-dev/OsyLauncher/releases"><img width="23" src="github.svg" alt="">GitHub</a></aside>
 <footer class="wrap">OsyLauncher — незалежний проєкт, не пов’язаний з Mojang або Microsoft.</footer>
 </main>
-<dialog><button aria-label="Закрити"><img alt="Знімок екрана"></button></dialog>
-<dialog id="world"></dialog><script src="app.js"></script>
-</html>
+<dialog id="gallery"><button aria-label="Закрити"><img alt="Знімок екрана"></button></dialog>
+<dialog id="world"></dialog><script src="app.js?v=3"></script>
+</body></html>
