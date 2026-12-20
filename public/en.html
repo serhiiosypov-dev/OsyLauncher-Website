@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OsyLauncher — Minecraft launcher for Windows</title>
+<meta name="description" content="Build your own modded Minecraft, design a skin and join friends in one click.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<header><nav><strong><img src="icon.png" width="38" alt="">OsyLauncher</strong>
+<a href="#tour">Overview</a><a href="#demo">Play</a><a class="setup" href="#help">Setup</a><a href="https://t.me/osylauncher"><img width="23" src="telegram.svg" alt="">Telegram</a><select id="lang" aria-label="Language"><option value="ru">RU</option><option value="uk">UA</option><option value="en">EN</option></select></nav></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="intro">
+<small><img src="diamond.svg" alt=""> MINECRAFT JAVA EDITION</small>
+<h1>Osy<span>Launcher</span></h1>
+<p>Build your own modded Minecraft, design a skin and join friends in one click.</p>
+<a id="download" href="https://github.com/serhiiosypov-dev/OsyLauncher/releases/latest"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M0 3L9 2V9H0ZM11 1.8L20 0V9H11ZM0 11H9V18L0 17ZM11 11H20V20L11 18.2Z"/></svg> Download for Windows</a>
+<a class="try" href="#demo"><img width="24" src="pickaxe.svg" alt="">Play in browser</a><div id="version">Free · GitHub Releases</div><a class="check" href="#verify">Check the installer</a>
+</div>
+
+<div class="movie">
+<button id="play" aria-label="Play video"><img src="poster.webp" fetchpriority="high" alt=""><b>▶</b><em>1:23</em></button>
+<video hidden controls playsinline preload="none" poster="poster.webp" aria-label="Launcher overview"></video>
+</div>
+</div></section>
+<section class="wrap" id="demo">
+<div><small>BROWSER DEMO</small><h2>Dig and build</h2>
+<p>Survive your first night or build a house in creative mode. This world stays in your browser.</p>
+<button id="start"><img src="pickaxe.svg" width="30" alt="">Start playing</button>
+<details><summary>Controls</summary>Move with A and D, jump with Space. Hold the left mouse button to dig and right-click to place a block. On mobile, hold a block to dig or toggle ▦ to build.</details></div>
+<img loading="lazy" src="game-en.png" alt="Dig and build"></section>
+<section class="wrap" id="tour">
+<small>LAUNCHER TOUR</small>
+<h2>Inside OsyLauncher</h2>
+<figure>
+<figcaption>
+<button aria-pressed="true"><img src="map.svg" alt=""><span>Your world on the home screen<i>The landscape follows your world. See the exact spot where you left the game.</i></span></button>
+<button><img src="pickaxe.svg" alt=""><span>Dig and build<i>Play right in the launcher. Build in creative mode or survive a night of zombies.</i></span></button>
+<button><img src="heads.svg" alt=""><span>Play with friends<i>Invite friends by code, chat and join their worlds without port forwarding.</i></span></button>
+<button><img src="tunic.svg" alt=""><span>Skin editor<i>Paint on a 3D model or a flat template. Friends using OsyLauncher see your skin in the game.</i></span></button>
+</figcaption>
+<button id="zoom" aria-label="Zoom"><img id="shot" loading="lazy" src="home-en.png" alt="Home"></button>
+</figure></section>
+<section class="wrap" id="features"><small>FEATURES</small><h2>Make Minecraft your own</h2><div class="grid">
+<div><img src="chest.svg" alt=""><h3>Modpacks</h3>Pick a Modrinth pack or start with Vanilla, Fabric, Quilt, Forge or NeoForge.</div><div><img src="brush.svg" alt=""><h3>Mods and shaders</h3>Browse resource packs and shaders. Update, roll back or disable mods without removing them.</div><div><img src="rocket.svg" alt=""><h3>Java setup</h3>Choose a Minecraft version. The launcher installs Java and checks your files before launch.</div><div><img src="book.svg" alt=""><h3>World backups</h3>Back up your world before experimenting. Move a modpack to another PC as one file.</div><div><img src="clock.svg" alt=""><h3>Play time</h3>Track time in each instance and open your screenshots right in the launcher.</div><div><img src="anvil.svg" alt=""><h3>Crash reports</h3>If Minecraft crashes, the launcher reads the log and suggests a likely cause.</div></div></section>
+<section class="wrap" id="verify">
+<small>BEFORE INSTALLING</small><h2>Check your download</h2>
+<div class="safe"><div><h3 id="filename">GitHub Releases</h3>
+<p id="unsigned" hidden>The 1.25.0 installer is unsigned. Windows may show an unknown publisher warning.</p>
+<p>The developer reported a Trojan detection on VirusTotal. The cause is unconfirmed. If your antivirus flags the file, do not run it until the alert is resolved.</p></div>
+<div><b>SHA-256</b><code>—</code><a id="vt" href="https://www.virustotal.com/gui/home/search" target="_blank" rel="noopener">Check on VirusTotal</a></div></div></section>
+<article class="wrap" id="help"><small>GETTING STARTED</small>
+<h2>How to start playing</h2>
+<details open><summary>How do I install OsyLauncher?</summary>Check the Windows installer before running it. Follow the setup wizard, open the launcher and add an account.</details>
+<details><summary>How do I create an instance?</summary>Click + next to your instances. Choose Minecraft and a loader. Use Vanilla for an unmodified game or Fabric, Quilt, Forge or NeoForge for mods. Click Play.</details>
+<details><summary>How do I join friends?</summary>Open Friends and share a 16-character code. Join when your friend opens their world. The launcher installs the matching pack and mods.</details>
+<details><summary>Can I change the language and theme?</summary>Open Settings to choose Russian, Ukrainian or English and one of eight themes inspired by Minecraft materials.</details>
+</article>
+<aside class="wrap"><img src="compass.svg" alt=""><div><h3>Stay up to date</h3>News on Telegram and releases on GitHub.</div><a href="https://t.me/osylauncher"><img width="23" src="telegram.svg" alt="">Telegram</a><a href="https://github.com/serhiiosypov-dev/OsyLauncher/releases"><img width="23" src="github.svg" alt="">GitHub</a></aside>
+<footer class="wrap">OsyLauncher is an independent project unaffiliated with Mojang or Microsoft.</footer>
+</main>
+<dialog><button aria-label="Close"><img alt="Screenshot"></button></dialog>
+<dialog id="world"></dialog><script src="app.js"></script>
+</html>

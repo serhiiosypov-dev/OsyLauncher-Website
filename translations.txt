@@ -1,0 +1,57 @@
+OsyLauncher — Minecraft launcher for Windows|OsyLauncher — лаунчер Minecraft для Windows
+Overview|Огляд
+Play|Грати
+Setup|Встановлення
+Build your own modded Minecraft, design a skin and join friends in one click.|Збери свій Minecraft з модами, намалюй скін і приєднуйся до друзів одним натисканням.
+ Download for Windows| Завантажити для Windows
+Play in browser|Грати в браузері
+Free · GitHub Releases|Безкоштовно · GitHub Releases
+Check the installer|Перевірити інсталятор
+BROWSER DEMO|ДЕМО В БРАУЗЕРІ
+Dig and build|Копати й будувати
+Survive your first night or build a house in creative mode. This world stays in your browser.|Переживи першу ніч або збудуй дім у творчому режимі. Цей світ зберігається лише в браузері.
+Start playing|Почати гру
+Controls|Керування
+Move with A and D, jump with Space. Hold the left mouse button to dig and right-click to place a block. On mobile, hold a block to dig or toggle ▦ to build.|Рухайся клавішами A і D, стрибай пробілом. Утримуй ліву кнопку миші, щоб копати. Права ставить блок. На телефоні утримуй палець на блоці або ввімкни ▦ для будівництва.
+LAUNCHER TOUR|ОГЛЯД ЛАУНЧЕРА
+Inside OsyLauncher|Що всередині OsyLauncher
+Your world on the home screen|Твій світ на головній
+The landscape follows your world. See the exact spot where you left the game.|Краєвид змінюється разом зі світом. На екрані побачиш місце, де вийшов із гри.
+Dig and build|Копати й будувати
+Play right in the launcher. Build in creative mode or survive a night of zombies.|Грай просто в лаунчері. Будуй у творчому режимі або переживи ніч із зомбі.
+Play with friends|Гра з друзями
+Invite friends by code, chat and join their worlds without port forwarding.|Запрошуй друзів за кодом, спілкуйся в чаті й заходь у їхні світи без налаштування портів.
+Skin editor|Редактор скінів
+Paint on a 3D model or a flat template. Friends using OsyLauncher see your skin in the game.|Малюй на 3D-моделі чи розгортці. Друзі з OsyLauncher побачать твій скін у грі.
+FEATURES|МОЖЛИВОСТІ
+Make Minecraft your own|Налаштуй гру під себе
+Modpacks|Готові збірки
+Pick a Modrinth pack or start with Vanilla, Fabric, Quilt, Forge or NeoForge.|Обери збірку на Modrinth або створи власну на Vanilla, Fabric, Quilt, Forge чи NeoForge.
+Mods and shaders|Моди й шейдери
+Browse resource packs and shaders. Update, roll back or disable mods without removing them.|Знайди ресурспаки й шейдери. Оновлюй моди, повертай попередні версії або вимикай без видалення.
+Java setup|Встановлення Java
+Choose a Minecraft version. The launcher installs Java and checks your files before launch.|Вибери версію Minecraft. Лаунчер встановить потрібну Java й перевірить файли перед запуском.
+World backups|Копії світів
+Back up your world before experimenting. Move a modpack to another PC as one file.|Збережи копію світу перед експериментами. Перенеси збірку на інший комп’ютер одним файлом.
+Play time|Статистика гри
+Track time in each instance and open your screenshots right in the launcher.|Стеж за часом у кожній збірці та відкривай знімки екрана прямо з лаунчера.
+Crash reports|Аналіз збоїв
+If Minecraft crashes, the launcher reads the log and suggests a likely cause.|Якщо гра вилетіла, лаунчер прочитає журнал і підкаже ймовірну причину.
+BEFORE INSTALLING|ПЕРЕД ВСТАНОВЛЕННЯМ
+Check your download|Перевірка файлу
+The 1.25.0 installer is unsigned. Windows may show an unknown publisher warning.|Інсталятор версії 1.25.0 не має цифрового підпису. Windows може показати попередження про невідомого видавця.
+The developer reported a Trojan detection on VirusTotal. The cause is unconfirmed. If your antivirus flags the file, do not run it until the alert is resolved.|Автор повідомив про виявлення трояна на VirusTotal. Причину не підтверджено. Якщо антивірус попереджає про загрозу, не запускай файл до з’ясування причин.
+Check on VirusTotal|Перевірити на VirusTotal
+GETTING STARTED|ПЕРШИЙ ЗАПУСК
+How to start playing|Як почати грати
+How do I install OsyLauncher?|Як встановити OsyLauncher?
+Check the Windows installer before running it. Follow the setup wizard, open the launcher and add an account.|Перевір інсталятор для Windows перед запуском. Виконай підказки майстра, відкрий лаунчер і додай обліковий запис.
+How do I create an instance?|Як створити збірку?
+Click + next to your instances. Choose Minecraft and a loader. Use Vanilla for an unmodified game or Fabric, Quilt, Forge or NeoForge for mods. Click Play.|Натисни «+» біля збірок. Обери версію Minecraft і завантажувач. Для гри без модів підійде Vanilla, для модів є Fabric, Quilt, Forge і NeoForge. Натисни «Грати».
+How do I join friends?|Як грати разом?
+Open Friends and share a 16-character code. Join when your friend opens their world. The launcher installs the matching pack and mods.|Відкрий «Друзі» й обміняйся з другом 16-значним кодом. Коли друг відкриє світ, приєднайся через лаунчер. Він встановить ту саму збірку й моди.
+Can I change the language and theme?|Як змінити мову й оформлення?
+Open Settings to choose Russian, Ukrainian or English and one of eight themes inspired by Minecraft materials.|У налаштуваннях обери українську, російську чи англійську мову й одну з восьми тем на основі матеріалів Minecraft.
+Stay up to date|Стеж за оновленнями
+News on Telegram and releases on GitHub.|Новини в Telegram, нові версії на GitHub.
+OsyLauncher is an independent project unaffiliated with Mojang or Microsoft.|OsyLauncher — незалежний проєкт, не пов’язаний з Mojang або Microsoft.

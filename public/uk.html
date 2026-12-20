@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OsyLauncher — лаунчер Minecraft для Windows</title>
+<meta name="description" content="Збери свій Minecraft з модами, намалюй скін і приєднуйся до друзів одним натисканням.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<header><nav><strong><img src="icon.png" width="38" alt="">OsyLauncher</strong>
+<a href="#tour">Огляд</a><a href="#demo">Грати</a><a class="setup" href="#help">Встановлення</a><a href="https://t.me/osylauncher"><img width="23" src="telegram.svg" alt="">Telegram</a><select id="lang" aria-label="Мова"><option value="ru">RU</option><option value="uk">UA</option><option value="en">EN</option></select></nav></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="intro">
+<small><img src="diamond.svg" alt=""> MINECRAFT JAVA EDITION</small>
+<h1>Osy<span>Launcher</span></h1>
+<p>Збери свій Minecraft з модами, намалюй скін і приєднуйся до друзів одним натисканням.</p>
+<a id="download" href="https://github.com/serhiiosypov-dev/OsyLauncher/releases/latest"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M0 3L9 2V9H0ZM11 1.8L20 0V9H11ZM0 11H9V18L0 17ZM11 11H20V20L11 18.2Z"/></svg> Завантажити для Windows</a>
+<a class="try" href="#demo"><img width="24" src="pickaxe.svg" alt="">Грати в браузері</a><div id="version">Безкоштовно · GitHub Releases</div><a class="check" href="#verify">Перевірити інсталятор</a>
+</div>
+
+<div class="movie">
+<button id="play" aria-label="Дивитися відео"><img src="poster.webp" fetchpriority="high" alt=""><b>▶</b><em>1:23</em></button>
+<video hidden controls playsinline preload="none" poster="poster.webp" aria-label="Огляд лаунчера"></video>
+</div>
+</div></section>
+<section class="wrap" id="demo">
+<div><small>ДЕМО В БРАУЗЕРІ</small><h2>Копати й будувати</h2>
+<p>Переживи першу ніч або збудуй дім у творчому режимі. Цей світ зберігається лише в браузері.</p>
+<button id="start"><img src="pickaxe.svg" width="30" alt="">Почати гру</button>
+<details><summary>Керування</summary>Рухайся клавішами A і D, стрибай пробілом. Утримуй ліву кнопку миші, щоб копати. Права ставить блок. На телефоні утримуй палець на блоці або ввімкни ▦ для будівництва.</details></div>
+<img loading="lazy" src="game-uk.png" alt="Копати й будувати"></section>
+<section class="wrap" id="tour">
+<small>ОГЛЯД ЛАУНЧЕРА</small>
+<h2>Що всередині OsyLauncher</h2>
+<figure>
+<figcaption>
+<button aria-pressed="true"><img src="map.svg" alt=""><span>Твій світ на головній<i>Краєвид змінюється разом зі світом. На екрані побачиш місце, де вийшов із гри.</i></span></button>
+<button><img src="pickaxe.svg" alt=""><span>Копати й будувати<i>Грай просто в лаунчері. Будуй у творчому режимі або переживи ніч із зомбі.</i></span></button>
+<button><img src="heads.svg" alt=""><span>Гра з друзями<i>Запрошуй друзів за кодом, спілкуйся в чаті й заходь у їхні світи без налаштування портів.</i></span></button>
+<button><img src="tunic.svg" alt=""><span>Редактор скінів<i>Малюй на 3D-моделі чи розгортці. Друзі з OsyLauncher побачать твій скін у грі.</i></span></button>
+</figcaption>
+<button id="zoom" aria-label="Збільшити"><img id="shot" loading="lazy" src="home-uk.png" alt="Головна"></button>
+</figure></section>
+<section class="wrap" id="features"><small>МОЖЛИВОСТІ</small><h2>Налаштуй гру під себе</h2><div class="grid">
+<div><img src="chest.svg" alt=""><h3>Готові збірки</h3>Обери збірку на Modrinth або створи власну на Vanilla, Fabric, Quilt, Forge чи NeoForge.</div><div><img src="brush.svg" alt=""><h3>Моди й шейдери</h3>Знайди ресурспаки й шейдери. Оновлюй моди, повертай попередні версії або вимикай без видалення.</div><div><img src="rocket.svg" alt=""><h3>Встановлення Java</h3>Вибери версію Minecraft. Лаунчер встановить потрібну Java й перевірить файли перед запуском.</div><div><img src="book.svg" alt=""><h3>Копії світів</h3>Збережи копію світу перед експериментами. Перенеси збірку на інший комп’ютер одним файлом.</div><div><img src="clock.svg" alt=""><h3>Статистика гри</h3>Стеж за часом у кожній збірці та відкривай знімки екрана прямо з лаунчера.</div><div><img src="anvil.svg" alt=""><h3>Аналіз збоїв</h3>Якщо гра вилетіла, лаунчер прочитає журнал і підкаже ймовірну причину.</div></div></section>
+<section class="wrap" id="verify">
+<small>ПЕРЕД ВСТАНОВЛЕННЯМ</small><h2>Перевірка файлу</h2>
+<div class="safe"><div><h3 id="filename">GitHub Releases</h3>
+<p id="unsigned" hidden>Інсталятор версії 1.25.0 не має цифрового підпису. Windows може показати попередження про невідомого видавця.</p>
+<p>Автор повідомив про виявлення трояна на VirusTotal. Причину не підтверджено. Якщо антивірус попереджає про загрозу, не запускай файл до з’ясування причин.</p></div>
+<div><b>SHA-256</b><code>—</code><a id="vt" href="https://www.virustotal.com/gui/home/search" target="_blank" rel="noopener">Перевірити на VirusTotal</a></div></div></section>
+<article class="wrap" id="help"><small>ПЕРШИЙ ЗАПУСК</small>
+<h2>Як почати грати</h2>
+<details open><summary>Як встановити OsyLauncher?</summary>Перевір інсталятор для Windows перед запуском. Виконай підказки майстра, відкрий лаунчер і додай обліковий запис.</details>
+<details><summary>Як створити збірку?</summary>Натисни «+» біля збірок. Обери версію Minecraft і завантажувач. Для гри без модів підійде Vanilla, для модів є Fabric, Quilt, Forge і NeoForge. Натисни «Грати».</details>
+<details><summary>Як грати разом?</summary>Відкрий «Друзі» й обміняйся з другом 16-значним кодом. Коли друг відкриє світ, приєднайся через лаунчер. Він встановить ту саму збірку й моди.</details>
+<details><summary>Як змінити мову й оформлення?</summary>У налаштуваннях обери українську, російську чи англійську мову й одну з восьми тем на основі матеріалів Minecraft.</details>
+</article>
+<aside class="wrap"><img src="compass.svg" alt=""><div><h3>Стеж за оновленнями</h3>Новини в Telegram, нові версії на GitHub.</div><a href="https://t.me/osylauncher"><img width="23" src="telegram.svg" alt="">Telegram</a><a href="https://github.com/serhiiosypov-dev/OsyLauncher/releases"><img width="23" src="github.svg" alt="">GitHub</a></aside>
+<footer class="wrap">OsyLauncher — незалежний проєкт, не пов’язаний з Mojang або Microsoft.</footer>
+</main>
+<dialog><button aria-label="Закрити"><img alt="Знімок екрана"></button></dialog>
+<dialog id="world"></dialog><script src="app.js"></script>
+</html>
