@@ -23,3 +23,21 @@ async function latest() {
   document.querySelector('#version').textContent = 'Бесплатно · ' + release.tag_name + ' · ' + Math.round(file.size / 1048576) + ' МБ'
 }
 latest().catch(() => {}) // Keep the GitHub Releases link when offline or rate limited.
+const play = document.querySelector('#play')
+const video = document.querySelector('video')
+play.onclick = () => {
+  play.hidden = true
+  video.hidden = false
+  video.src = 'overview.mp4'
+  video.play().catch(() => video.focus())
+}
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('appear')
+      observer.unobserve(entry.target)
+    }
+  })
+  document.querySelectorAll('.grid div, article, aside, figure').forEach(el => observer.observe(el))
+}
