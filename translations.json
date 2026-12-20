@@ -143,9 +143,9 @@
     "Check your download",
     "Перевірка файлу"
   ],
-  "Установщик версии 1.25.0 без цифровой подписи. Windows может показать предупреждение о неизвестном издателе.": [
-    "The 1.25.0 installer is unsigned. Windows may show an unknown publisher warning.",
-    "Інсталятор версії 1.25.0 не має цифрового підпису. Windows може показати попередження про невідомого видавця."
+  "Установщик OsyLauncher 1.25.0 не имеет цифровой подписи. Поэтому Windows не может подтвердить имя издателя и может показать предупреждение «Неизвестный издатель».": [
+    "The OsyLauncher 1.25.0 installer is unsigned. Windows cannot verify the publisher’s identity and may display an “Unknown publisher” warning.",
+    "Інсталятор OsyLauncher 1.25.0 не має цифрового підпису. Тому Windows не може підтвердити особу видавця й може показати попередження «Невідомий видавець»."
   ],
   "Проверить на VirusTotal": [
     "Check on VirusTotal",
@@ -291,9 +291,9 @@
     "Choose file",
     "Вибрати файл"
   ],
-  "20 декабря 2026 года в отчёте VirusTotal файл отметили 2 из 66 движков. Rising сообщил о трояне, Trapmine отметил подозрительный файл. Причина не установлена.": [
-    "On December 20, 2026, the VirusTotal report showed 2 of 66 engines flagging this file. Rising reported a Trojan and Trapmine flagged it as suspicious. The cause is unconfirmed.",
-    "20 грудня 2026 року у звіті VirusTotal файл позначили 2 з 66 рушіїв. Rising повідомив про трояна, Trapmine позначив файл як підозрілий. Причину не встановлено."
+  "В отчёте VirusTotal от 20 декабря 2026 года сработали 2 из 66 антивирусов. Rising определил файл как троян, Trapmine счёл его подозрительным. Связь этих срабатываний с отсутствием подписи не подтверждена.": [
+    "On December 20, 2026, VirusTotal showed that 2 of 66 engines flagged this file. Rising classified it as a Trojan and Trapmine marked it as suspicious. No link between these detections and the missing signature has been confirmed.",
+    "У звіті VirusTotal за 20 грудня 2026 року спрацювали 2 з 66 антивірусів. Rising визначив файл як троян, а Trapmine позначив його як підозрілий. Зв’язок цих спрацювань із відсутністю підпису не підтверджено."
   ],
   "Если антивирус предупреждает об угрозе, не запускай файл до выяснения причин.": [
     "If your antivirus flags the file, do not run it until the alert is resolved.",
