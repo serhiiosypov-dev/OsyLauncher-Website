@@ -143,10 +143,6 @@
     "Check your download",
     "Перевірка файлу"
   ],
-  "Установщик OsyLauncher 1.25.0 не имеет цифровой подписи. Поэтому Windows не может подтвердить имя издателя и может показать предупреждение «Неизвестный издатель».": [
-    "The OsyLauncher 1.25.0 installer is unsigned. Windows cannot verify the publisher’s identity and may display an “Unknown publisher” warning.",
-    "Інсталятор OsyLauncher 1.25.0 не має цифрового підпису. Тому Windows не може підтвердити особу видавця й може показати попередження «Невідомий видавець»."
-  ],
   "Проверить на VirusTotal": [
     "Check on VirusTotal",
     "Перевірити на VirusTotal"
@@ -275,10 +271,6 @@
     "Change scenery",
     "Змінити краєвид"
   ],
-  "20 декабря 2026 года Microsoft Defender не обнаружил угроз в этом файле. Версия баз 1.467.91.0. Один сканер не может гарантировать безопасность.": [
-    "Microsoft Defender found no threats in this file on December 20, 2026, using definitions 1.467.91.0. One scan cannot guarantee safety.",
-    "20 грудня 2026 року Microsoft Defender не виявив загроз у цьому файлі. Версія баз 1.467.91.0. Один сканер не гарантує безпеки."
-  ],
   "Исходный код": [
     "Source code",
     "Вихідний код"
@@ -291,12 +283,12 @@
     "Choose file",
     "Вибрати файл"
   ],
-  "В отчёте VirusTotal от 20 декабря 2026 года сработали 2 из 66 антивирусов. Rising определил файл как троян, Trapmine счёл его подозрительным. Связь этих срабатываний с отсутствием подписи не подтверждена.": [
-    "On December 20, 2026, VirusTotal showed that 2 of 66 engines flagged this file. Rising classified it as a Trojan and Trapmine marked it as suspicious. No link between these detections and the missing signature has been confirmed.",
-    "У звіті VirusTotal за 20 грудня 2026 року спрацювали 2 з 66 антивірусів. Rising визначив файл як троян, а Trapmine позначив його як підозрілий. Зв’язок цих спрацювань із відсутністю підпису не підтверджено."
+  "Windows может показать «Неизвестный издатель», потому что у установщика нет цифровой подписи. Это значит, что Windows не может подтвердить, кто выпустил файл.": [
+    "Windows may show “Unknown publisher” because the installer is unsigned. This means Windows cannot verify who published the file.",
+    "Windows може показати «Невідомий видавець», бо інсталятор не має цифрового підпису. Це означає, що Windows не може підтвердити, хто випустив файл."
   ],
-  "Если антивирус предупреждает об угрозе, не запускай файл до выяснения причин.": [
-    "If your antivirus flags the file, do not run it until the alert is resolved.",
-    "Якщо антивірус попереджає про загрозу, не запускай файл до з’ясування причин."
+  "VirusTotal · 2 из 66 антивирусов отметили файл · 20.12.2026": [
+    "VirusTotal · 2 of 66 engines flagged this file · Dec 20, 2026",
+    "VirusTotal · 2 з 66 антивірусів позначили файл · 20.12.2026"
   ]
 }

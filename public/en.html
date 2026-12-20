@@ -6,7 +6,7 @@
 <meta name="description" content="Build your own modded Minecraft, design a skin and join friends in one click.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="fonts/text.css">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <body>
 <header><nav><a class="brand" href="en.html"><img src="icon.png" width="38" alt="">OsyLauncher</a>
 <a href="#demo">Play</a><a href="#tour">Overview</a><a href="#verify">File check</a><a class="setup" href="#help">Setup</a><a class="social" aria-label="Telegram" href="https://t.me/osylauncher"><img width="23" src="telegram.svg" alt=""></a><a aria-label="GitHub" class="social" href="https://github.com/serhiiosypov-dev/OsyLauncher"><img width="23" src="github.svg" alt=""></a><select id="lang" aria-label="Language"><option value="ru">RU</option><option value="uk">UA</option><option value="en" selected>EN</option></select></nav></header>
@@ -51,15 +51,12 @@
 <section class="wrap" id="verify">
 <small>BEFORE INSTALLING</small><h2>Check your download</h2>
 <div class="safe"><div><h3 id="filename">GitHub Releases</h3>
-<p id="unsigned" hidden>The OsyLauncher 1.25.0 installer is unsigned. Windows cannot verify the publisher’s identity and may display an “Unknown publisher” warning.</p>
-<p id="detections" hidden>On December 20, 2026, VirusTotal showed that 2 of 66 engines flagged this file. Rising classified it as a Trojan and Trapmine marked it as suspicious. No link between these detections and the missing signature has been confirmed.</p>
-<p id="scan" hidden>Microsoft Defender found no threats in this file on December 20, 2026, using definitions 1.467.91.0. One scan cannot guarantee safety.</p>
-<p>If your antivirus flags the file, do not run it until the alert is resolved.</p>
+<p id="unsigned" hidden>Windows may show “Unknown publisher” because the installer is unsigned. This means Windows cannot verify who published the file.</p>
 <div class="sources"><a id="release" href="https://github.com/serhiiosypov-dev/OsyLauncher/releases/tag/v1.25.0"><img width="18" src="github.svg" alt="">GitHub Releases</a>
 <a id="source" href="https://github.com/serhiiosypov-dev/OsyLauncher/tree/v1.25.0">Source code</a></div></div>
 <div class="local"><b>SHA-256</b><code>—</code><p>Compare your file with the GitHub release. The file stays on your device. A hash match only confirms that the files are identical.</p>
 <div class="actions"><button id="compare" class="button" disabled>Choose file</button><input id="binary" type="file" hidden>
-<a class="button" id="vt" href="https://www.virustotal.com/gui/home/search" target="_blank" rel="noopener">Check on VirusTotal</a></div><output id="result" aria-live="polite"></output></div></div></section>
+<a class="button" id="vt" href="https://www.virustotal.com/gui/home/search" target="_blank" rel="noopener">Check on VirusTotal</a></div><p id="detections" hidden>VirusTotal · 2 of 66 engines flagged this file · Dec 20, 2026</p><output id="result" aria-live="polite"></output></div></div></section>
 <article class="wrap" id="help"><small>GETTING STARTED</small>
 <h2>How to start playing</h2>
 <details open><summary>How do I install OsyLauncher?</summary>Check the Windows installer before running it. Follow the setup wizard, open the launcher and add an account.</details>
@@ -71,5 +68,5 @@
 <footer class="wrap">OsyLauncher is an independent project unaffiliated with Mojang or Microsoft.</footer>
 </main>
 <dialog id="gallery"><button aria-label="Close"><img alt="Screenshot"></button></dialog>
-<dialog id="world"></dialog><script src="app.js?v=3"></script>
+<dialog id="world"></dialog><script src="app.js?v=4"></script>
 </body></html>

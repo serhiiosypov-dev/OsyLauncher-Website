@@ -78,7 +78,7 @@ function showFile(file) {
   report('')
   current = file
   el('#filename').textContent = file.name
-  for (const selector of ['#scan','#unsigned','#count','#detections']) {
+  for (const selector of ['#unsigned','#count','#detections']) {
     el(selector).hidden = file.hash !== known
   }
   el('#verify code').textContent = file.hash || text('GitHub не указал хеш','GitHub не надав хеш','No digest on GitHub')

@@ -6,7 +6,7 @@
 <meta name="description" content="Скачайте OsyLauncher для Windows. Собирайте моды с Modrinth, рисуйте скины и заходите в мир друзей.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="fonts/text.css">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <body>
 <header><nav><a class="brand" href="./"><img src="icon.png" width="38" alt="">OsyLauncher</a>
 <a href="#demo">Играть</a><a href="#tour">Обзор</a><a href="#verify">Проверка</a><a class="setup" href="#help">Установка</a><a class="social" aria-label="Telegram" href="https://t.me/osylauncher"><img width="23" src="telegram.svg" alt=""></a><a aria-label="GitHub" class="social" href="https://github.com/serhiiosypov-dev/OsyLauncher"><img width="23" src="github.svg" alt=""></a><select id="lang" aria-label="Язык"><option value="ru">RU</option><option value="uk">UA</option><option value="en">EN</option></select></nav></header>
@@ -51,15 +51,12 @@
 <section class="wrap" id="verify">
 <small>ПЕРЕД УСТАНОВКОЙ</small><h2>Проверка файла</h2>
 <div class="safe"><div><h3 id="filename">GitHub Releases</h3>
-<p id="unsigned" hidden>Установщик OsyLauncher 1.25.0 не имеет цифровой подписи. Поэтому Windows не может подтвердить имя издателя и может показать предупреждение «Неизвестный издатель».</p>
-<p id="detections" hidden>В отчёте VirusTotal от 20 декабря 2026 года сработали 2 из 66 антивирусов. Rising определил файл как троян, Trapmine счёл его подозрительным. Связь этих срабатываний с отсутствием подписи не подтверждена.</p>
-<p id="scan" hidden>20 декабря 2026 года Microsoft Defender не обнаружил угроз в этом файле. Версия баз 1.467.91.0. Один сканер не может гарантировать безопасность.</p>
-<p>Если антивирус предупреждает об угрозе, не запускай файл до выяснения причин.</p>
+<p id="unsigned" hidden>Windows может показать «Неизвестный издатель», потому что у установщика нет цифровой подписи. Это значит, что Windows не может подтвердить, кто выпустил файл.</p>
 <div class="sources"><a id="release" href="https://github.com/serhiiosypov-dev/OsyLauncher/releases/tag/v1.25.0"><img width="18" src="github.svg" alt="">GitHub Releases</a>
 <a id="source" href="https://github.com/serhiiosypov-dev/OsyLauncher/tree/v1.25.0">Исходный код</a></div></div>
 <div class="local"><b>SHA-256</b><code>—</code><p>Сравни скачанный файл с релизом на GitHub. Файл останется на устройстве. Совпадение хеша подтверждает только идентичность файлов.</p>
 <div class="actions"><button id="compare" class="button" disabled>Выбрать файл</button><input id="binary" type="file" hidden>
-<a class="button" id="vt" href="https://www.virustotal.com/gui/home/search" target="_blank" rel="noopener">Проверить на VirusTotal</a></div><output id="result" aria-live="polite"></output></div></div></section>
+<a class="button" id="vt" href="https://www.virustotal.com/gui/home/search" target="_blank" rel="noopener">Проверить на VirusTotal</a></div><p id="detections" hidden>VirusTotal · 2 из 66 антивирусов отметили файл · 20.12.2026</p><output id="result" aria-live="polite"></output></div></div></section>
 <article class="wrap" id="help"><small>ПЕРВЫЙ ЗАПУСК</small>
 <h2>Как начать играть</h2>
 <details open><summary>Как установить OsyLauncher?</summary>Проверь установщик для Windows перед запуском. Следуй подсказкам, затем открой лаунчер и добавь аккаунт.</details>
@@ -71,5 +68,5 @@
 <footer class="wrap">OsyLauncher · Независимый проект, не связан с Mojang или Microsoft.</footer>
 </main>
 <dialog id="gallery"><button aria-label="Закрыть"><img alt="Скриншот лаунчера"></button></dialog>
-<dialog id="world"></dialog><script src="app.js?v=3"></script>
+<dialog id="world"></dialog><script src="app.js?v=4"></script>
 </body></html>
