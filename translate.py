@@ -23,6 +23,7 @@ for column, lang in enumerate(('en','uk')):
     html = html.replace('lang="ru"', f'lang="{lang}"')
     html = html.replace('class="brand" href="./"', f'class="brand" href="{lang}.html"')
     html = html.replace(f'value="{lang}"', f'value="{lang}" selected')
+    html = html.replace('rel="canonical" href="https://osylauncher.pages.dev/"', f'rel="canonical" href="https://osylauncher.pages.dev/{lang}"')
     for asset in ('home.png','preview.jpg','valley.jpg'):
         html = html.replace(asset, asset.replace('.', f'-{lang}.'))
     (public / f'{lang}.html').write_text(html, encoding='utf-8')
