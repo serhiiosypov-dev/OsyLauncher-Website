@@ -23,7 +23,8 @@ for (const button of themes) button.onclick = () => {
 const world = el('#world')
 function launch() {
   if (world.open) return
-  el('video').pause()
+  el('.movie iframe')?.remove()
+  play.hidden = false
   const frame = document.createElement('iframe')
   frame.title = el('#demo h2').textContent
   frame.src = 'demo/?v=3&lang=' + lang
@@ -42,7 +43,7 @@ const modal = el('#gallery')
 const buttons = [...document.querySelectorAll('figcaption button')]
 function showShot(i) {
   buttons.forEach((item,index) => item.setAttribute('aria-pressed', index === i))
-  shot.src = ['home','game','friends','skin'][i] + suffix + '.png'
+  shot.src = ['home','game','friends','skin','dragon'][i] + suffix + '.png?v=3'
   shot.alt = buttons[i].querySelector('span').firstChild.textContent
   el('#description').textContent = buttons[i].querySelector('i').textContent
   if (modal.open) preview()
@@ -130,12 +131,18 @@ binary.onchange = () => {
 }
 
 const play = document.querySelector('#play')
-const video = document.querySelector('video')
+const youtube = el('.youtube')
 play.onclick = () => {
+  const frame = document.createElement('iframe')
+  const id = new URL(youtube.href).searchParams.get('v')
+  frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0'
+  frame.title = play.textContent + ' — OsyLauncher 3.0'
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+  frame.allowFullscreen = true
+  frame.referrerPolicy = 'strict-origin-when-cross-origin'
   play.hidden = true
-  video.hidden = false
-  video.src = 'overview.mp4'
-  video.play().catch(() => video.focus())
+  play.parentElement.append(frame)
+  frame.focus()
 }
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

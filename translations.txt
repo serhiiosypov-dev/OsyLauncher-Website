@@ -55,3 +55,5 @@ Open Settings to choose Russian, Ukrainian or English and one of eight themes in
 Stay up to date|Стеж за оновленнями
 News on Telegram and releases on GitHub.|Новини в Telegram, нові версії на GitHub.
 OsyLauncher is an independent project unaffiliated with Mojang or Microsoft.|OsyLauncher — незалежний проєкт, не пов’язаний з Mojang або Microsoft.
+Dragon fight|Бій із драконом
+Travel to the End and fight the dragon in “Dig and build”.|Вирушай у Край і бийся з драконом у грі «Копати й будувати».

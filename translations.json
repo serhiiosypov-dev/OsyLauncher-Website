@@ -203,10 +203,6 @@
     "Language",
     "Мова"
   ],
-  "Смотреть видео об OsyLauncher, 1 минута 23 секунды": [
-    "Play OsyLauncher video, 1 minute 23 seconds",
-    "Дивитися відео, 1 хвилина 23 секунди"
-  ],
   "Обзор OsyLauncher": [
     "OsyLauncher overview",
     "Огляд OsyLauncher"
@@ -290,5 +286,13 @@
   "VirusTotal · 2 из 66 антивирусов отметили файл · 20.12.2026": [
     "VirusTotal · 2 of 66 engines flagged this file · Dec 20, 2026",
     "VirusTotal · 2 з 66 антивірусів позначили файл · 20.12.2026"
+  ],
+  "Бой с драконом": [
+    "Dragon fight",
+    "Бій із драконом"
+  ],
+  "Отправляйся в Край и сразись с драконом в игре «Копать и строить».": [
+    "Travel to the End and fight the dragon in “Dig and build”.",
+    "Вирушай у Край і бийся з драконом у грі «Копати й будувати»."
   ]
 }
